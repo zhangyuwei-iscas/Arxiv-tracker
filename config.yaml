@@ -1,18 +1,15 @@
 categories: ["cs.AI", "cs.CL", "cs.OS", "cs.AR", "cs.CR", "cs.MA", "cs.HC"]
 keywords:
-  - "agent trajectory analysis"
-  - "code agent"
   - "agent skills"
   - "agent harness"
-  - "security of agent harness"
-  - "security of agent skills"
+  - "agent security"
   - "code generation"
   - "software testing"
-  - "bug fixing"
   - "database testing"
-  - "RISC-V software"
+  - "RISC-V"
   - "neuro symbolic"
   - "knowledge graph"
+  - "code world model"
 
 # exclude_keywords: # 选择排除的关键词
 #   - "Large Language Model"
