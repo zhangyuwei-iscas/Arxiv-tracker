@@ -1,0 +1,1145 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文速递</title><style>
+:root {
+  --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#667085; --border:#e5e7eb; --acc:#2563eb;
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f17; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --border:#1f2937; --acc:#2563eb;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.6;}
+.container{max-width:900px;margin:0 auto;padding:18px;}
+.header{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.badge{font-size:12px;color:#111827;background:var(--acc);padding:2px 8px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.title{font-weight:700;margin:0 0 6px 0;font-size:18px}
+.meta-line{color:var(--muted);font-size:13px;margin:2px 0}
+.links a{color:var(--acc);text-decoration:none;margin-right:12px}
+.detail{margin-top:10px;background:rgba(2,6,23,.03);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+summary{cursor:pointer;color:var(--acc)}
+.mono{white-space:pre-wrap;background:rgba(2,6,23,.03);border:1px solid var(--border);padding:10px;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width: 860px) {
+  .row-2{grid-template-columns:1fr 1fr}
+}
+.footer{color:var(--muted);font-size:13px;margin:20px 0 10px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.history-list a{display:block;color:var(--acc);text-decoration:none;margin:4px 0}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--card);padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--acc)}
+</style>
+<script>
+(function() {
+  const root = document.documentElement;
+  function apply(t) {
+    if (t==='dark') root.setAttribute('data-theme','dark');
+    else if (t==='light') root.removeAttribute('data-theme');
+    else {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme','dark');
+      else root.removeAttribute('data-theme');
+    }
+  }
+  let t = localStorage.getItem('theme') || 'light';
+  if (!['light','dark','auto'].includes(t)) t='light';
+  apply(t);
+  window.__toggleTheme = function() {
+    let cur = localStorage.getItem('theme') || 'light';
+    if (cur==='light') cur='dark';
+    else if (cur==='dark') cur='auto';
+    else cur='light';
+    localStorage.setItem('theme', cur);
+    apply(cur);
+    const el=document.getElementById('theme-label');
+    if(el) el.textContent = cur.toUpperCase();
+  }
+  window.__expandAll = function(open) {
+    document.querySelectorAll('details').forEach(d => d.open = !!open);
+  }
+})();
+</script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>arXiv 论文速递</h1>
+      <div style="display:flex;gap:10px;align-items:center">
+        
+<div class="controls">
+  <button class="btn" onclick="__toggleTheme()">Theme: <span id="theme-label" style="margin-left:6px">AUTO</span></button>
+  <button class="btn" onclick="__expandAll(true)">Expand All</button>
+  <button class="btn" onclick="__expandAll(false)">Collapse All</button>
+</div>
+
+        <span class="badge">2026-12-09 23:45</span>
+      </div>
+    </div>
+    <div class="hr"></div>
+    <div>Snapshot: 20261209_2345</div>
+    <div class="row"><div class="card">
+<div class="title">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</div>
+<div class="meta-line">Authors: Jiaqi Li, Yutong Bian, Yanglin Zhang, Zihao Wang, Wancheng Niu, Luoyuan Zhang, Junjie Ma, Yingda Shen, Yuxiang Wang, Zhizheng Wu</div>
+<div class="meta-line">First: 2026-12-08T18:56:50+00:00 · Latest: 2026-12-08T18:56:50+00:00</div>
+<div class="meta-line">Comments: Technical Report</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.13684v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.13684v1">PDF</a> · <a href="https://github.com/AmphionTeam/AmphionLive">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://amphionlive.github.io">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks. Our data and models handle interleaved speech and typed or pasted text, including code, exact identifiers, and mid-call corrections. EmiliaDuplex provides 55.8k generated hours of multilingual two-channel dialogue. To our knowledge, it is the first public corpus for interaction models with asynchronous delegation. Our AmphionLive-1.0 suite (1.7B, 4B, and 9B) adapts public text LLMs via lightweight single-node LoRA training into a Thinker-Talker frontend that makes turn-taking and barge-in decisions every 80 ms, letting speaking, tool calling, and listening run concurrently in real time. Across Full-Duplex-Bench v1.0, v1.5, and v3, $τ$-Voice, VoiceBench, and OpenAudioBench, AmphionLive-1.0-9B delivers low latency with natural turn-taking and leads evaluated open full-duplex models on tool use. We open-source the dataset, models, and the AmphionLive agent harness, which integrates directly into DeepSeek Harness, Pi, Claude Code, and Codex CLI. The release is at https://github.com/AmphionTeam/AmphionLive and the live demo page is at https://amphionlive.github.io</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Long-Form Knowledge Graph-to-Text Generation</div>
+<div class="meta-line">Authors: Elena Chistova, Ilya Sochenkov, Ivan Smirnov</div>
+<div class="meta-line">First: 2026-12-05T18:10:39+00:00 · Latest: 2026-12-08T16:34:11+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.09093v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.09093v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Knowledge graph (KG)-to-text generation is commonly evaluated on sentence-level benchmarks, where large language models (LLMs) obtain strong reference-based scores. However, such evaluations provide limited evidence that long-form outputs remain faithful to larger input graphs. This work introduces LAGRANGE-Doc and WikiDocKG, two document-level KG-to-text benchmarks for evaluating grounded long-form generation. We compare prompting, fact-by-fact verbalization, factuality-guided reranking, and fine-tuning, and observe a consistent mismatch between reference similarity and graph-grounded factual consistency. Fine-tuning improves reference-based metrics, including BLEU, BERTScore, and BLEURT, but can decrease factual consistency when reference texts contain information unsupported by the input graph. By contrast, fact-by-fact generation and factuality-guided candidate selection improve graph faithfulness, although often with lower reference-similarity scores. These results show that strong reference-based performance does not necessarily imply faithful graph verbalization at document scale. Together, the proposed benchmarks and findings motivate evaluation protocols that jointly assess reference similarity and factual consistency with respect to the input graph.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Knowledge graph (KG)-to-text generation is commonly evaluated on sentence-level benchmarks, where large language models (LLMs) obtain strong reference-based scores.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">When Negative Triples Aren&#x27;t Completely False: A Schema Injection Approach for Link Prediction</div>
+<div class="meta-line">Authors: Nicolas Robert, Pierre Monnin, Catherine Faron</div>
+<div class="meta-line">Venue: The 42nd ACM/SIGAPP Symposium on Applied Computing (SAC &#x27;27), Apr 2027, Gwangju, South Korea</div>
+<div class="meta-line">First: 2026-12-08T15:30:39+00:00 · Latest: 2026-12-08T15:30:39+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.13369v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.13369v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Due to their semi-automatic construction process, Knowledge Graphs (KGs) inherently suffer from incompleteness. To tackle this issue, several approaches of link prediction have been proposed, the most promising of which are based on knowledge graph embedding models. However, the latter often disregard KG schemas, albeit containing relevant knowledge such as domain and range of relations. Recent approaches inject schema axioms into loss functions during training, but these are loss-specific. In this work, we introduce a new generic approach of schema injection in loss functions based on a share of truth granted to negative triples that are coherent with the schema. Compared with related work on realistic scenarios with incomplete schema (e.g., no domain or range for some relations), our proposal showcases significant improvements on both rank-based and semantic-based metrics.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Due to their semi-automatic construction process, Knowledge Graphs (KGs) inherently suffer from incompleteness.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation</div>
+<div class="meta-line">Authors: Arian Yavari, Christian Gagné, Jiayi Hong</div>
+<div class="meta-line">Venue: AAAI</div>
+<div class="meta-line">First: 2026-12-08T15:03:10+00:00 · Latest: 2026-12-08T15:03:10+00:00</div>
+<div class="meta-line">Comments: Accepted at the Workshop on Agentic Software Engineering (AgenticSE) at AAAI-27 (non-archival). 9 pages, 2 figures, 6 tables. Code and data: https://github.com/arian47/execution-verified-multiagent-nl2vis</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.13330v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.13330v1">PDF</a> · <a href="https://github.com/arian47/execution-verified-multiagent-nl2vis">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Natural language visualization (NL2Vis) systems increasingly answer a request by generating chart code, yet generated code does not always run, and code that runs can still draw the wrong chart. We present a multiagent NL2Vis framework that treats execution as a delivery contract: we return code only after it runs and produces a chart. The framework routes each request, infers its intent, grounds it in the data, plans and styles the chart, and generates code with an orchestrator and workers. Each worker&#x27;s code passes a four-gate harness with typed repair, wrapped in a reliability loop that ends in a minimal verified scaffold. To evaluate the framework, we compare it with a stock minimal coding agent on the same model, inputs, sandbox, image blocking, and delivery check, with fixed, logged limits on executions, calls, time, and output length. On VisEval, the framework delivers its first executed program on 135/150 items against 14/150 for the baseline, with mean executions of 1.16 against 3.06, and legality is tied (82/150 against 81/150; McNemar p = 1.00). On an unpaired 54-file Vega corpus, it is non-shippable on 1/54 against 11/54, and on 0/54 with a second model; the reliability loop recovers 22 of 24 corpus runs that needed a later round. These gains do not come from the fallback: the scaffold shipped on 0/150 VisEval items and on one run in each corpus batch. Execution verification guarantees delivery, not correctness, which positions rendered-chart verification as the next stage.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Natural language visualization (NL2Vis) systems increasingly answer a request by generating chart code, yet generated code does not always run, and code that runs can still draw the wrong chart.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Mara Chain: Rethinking Failure as a Stepping Stone for AI System Auto-Evolution</div>
+<div class="meta-line">Authors: Yubin Lyu, Fu Li, Jiawei Fei, Yang Zhao, Zhaoxi Zhang, Weikang Li, Weixing Mei, Yinan Wu</div>
+<div class="meta-line">First: 2026-09-25T11:05:41+00:00 · Latest: 2026-12-08T13:04:18+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2609.35855v2">Abs</a> · <a href="https://arxiv.org/pdf/2609.35855v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Existing LLM-driven optimizers iterate a propose-evaluate-select loop that discards candidates failing the acceptance bar. We argue that the acceptance signal measures only a candidate&#x27;s immediate performance, not the value of the rejected attempt for subsequent optimization: a rejected candidate may carry a partial fix, follow a sound direction with a repairable bug, or rule out a dead-end route, and discarding it forces later proposals to rediscover the same failure modes. Mara Chain is designed to raise the optimization ceiling: it turns each rejected candidate into the starting point of a bounded, history-conditioned local deep search on the same minibatch, where each successive proposal inherits the previous attempt&#x27;s artifacts and is conditioned on the evidence accumulated along the lineage rather than restarting from scratch. Embedded in population-based global search, it pairs broad exploration with deep, memory-carrying local refinement. Evaluated on three artifact types (skill, agent harness, and RAG pipeline) under matched wall-clock budgets, the full method with Mara Chain achieves the highest final score among the compared optimizers on each benchmark in our experiments: by 4.4pp over the best compared baseline on AppWorld, by 18.7pp over the best compared baseline on TerminalBench 2.1 (in-sample), and by 0.071 over GEPA on the MuSiQue test objective, averaged over 3 independent optimization runs. Ablations show additional gains from the chain and its history-conditioned analysis over the single-shot and single-point-diagnosis variants.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Existing LLM-driven optimizers iterate a propose-evaluate-select loop that discards candidates failing the acceptance bar.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Bridging Local and Global Knowledge Gap: An LLM Augmented Dual-Scale Graph Learning Framework for Joint Information Extraction</div>
+<div class="meta-line">Authors: Haolong Xiang, Jiayi Wan, Xiaolong Xu, Kun Yi, Lianyong Qi, Fanzhen Liu, Wei Fan</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-12-08T12:59:42+00:00 · Latest: 2026-12-08T12:59:42+00:00</div>
+<div class="meta-line">Comments: Accepted by AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.13115v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.13115v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Joint Information Extraction (IE) serves as a pivotal step in automated Knowledge Graph construction. Current joint IE methods focus on constructing dependency graphs with identified entities and triggers to capture cross-instance or cross-task dependencies, thereby facilitating accurate extraction of information. However, existing graph-based prediction models employ fully connected graphs to model interactions, neglecting positional awareness and global semantics, which leads to the loss of fine-grained information and inaccurate dependency modeling. To address these limitations, we propose a novel Dual-Scale Graph Learning framework that enhances instance representations at both fine-grained and coarse-grained levels. At the fine-grained level, we introduce Neural Ordinary Differential Equations to model continuous positional dynamics, generating position-sensitive node representations that inject directionality and distance-awareness into the graph structure. Concurrently, an adaptive distance decay mechanism is designed to dynamically adjust connection strengths between nodes based on relation types, enabling precise modeling of spatial dependencies at various scales. At the coarse-grained level, we construct a global information prompt library using a Large Language Model (LLM) and employ a density-adaptive fusion strategy to dynamically balance local positional information with global semantic knowledge. Extensive experiments on four benchmark datasets demonstrate that our proposed framework outperforms state-of-the-art baselines, validating the effectiveness of our framework.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Joint Information Extraction (IE) serves as a pivotal step in automated Knowledge Graph construction.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Grounded, Automated, and Explainable: A Neurosymbolic Framework for Robot Affordance Reasoning</div>
+<div class="meta-line">Authors: Bastien Dussard, Guillaume Sarthou</div>
+<div class="meta-line">Venue: International Workshop on Ontologies for Autonomous Robotics (ROBONTICS), Dec 2026, Bressanone/Brixen, Italy</div>
+<div class="meta-line">First: 2026-12-08T12:23:27+00:00 · Latest: 2026-12-08T12:23:27+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.13060v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.13060v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">For autonomous robots to operate effectively in dynamic and social environments, they must possess an understanding of their physical capabilities and the objects they can interact with, to determine which action possibilities they afford (affordances). While ontologies provide an interpretable foundation for knowledge representation in robotics, existing approaches often struggle to combine low-level hardware descriptions with high-level multi-agent reasoning and human-understandable explainability. In this paper, we present a consolidated view of previous contributions that together form a neurosymbolic framework integrating hardware grounding, formal Description Logic reasoning, and explanation verbalization into an end-to-end affordance pipeline. First, raw robot hardware descriptions are automatically abstracted through an Large Language Model (LLM)-guided pipeline into a populated knowledge graph to capture embodiment morphology. Second, cascaded ontological rules and matching patterns infer single-agent functional affordances and multi-agent cooperative affordances. Third, to bridge formal logic with human operators, we leverage LLMs to translate raw Web Ontology Language (OWL) justification traces into fluent natural language explanations. By unifying hardware-grounded semantic models, single and multi-agent affordance reasoning, and natural language justification, our framework advances transparent, trustworthy knowledge-driven autonomy for collaborative robotics.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">For autonomous robots to operate effectively in dynamic and social environments, they must possess an understanding of their physical capabilities and the objects they can interact with, to determine which action possibilities they afford (affordances).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">A Unified, Cross-Platform Framework for Automatic GUI and Plugin Generation in Structural Bioinformatics and Beyond</div>
+<div class="meta-line">Authors: Sikao Guo, Edoardo Sarti, Frédéric Cazals</div>
+<div class="meta-line">First: 2026-02-17T21:57:02+00:00 · Latest: 2026-12-08T10:52:09+00:00</div>
+<div class="meta-line">Comments: 10 pages, 4 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2602.16047v2">Abs</a> · <a href="https://arxiv.org/pdf/2602.16047v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present a workflow and associated toolkit to automate the creation of graphical user interfaces (GUI) for executables run from command line interfaces (CLI). The workflow consists of three phases, namely (Step 1) the plugin design, (Step 2) the formal (platform independent) specification of the GUI, and (Step 3) the plugin code generation for the targeted platforms. Our architecture is aligned with the Model--View--Presenter (MVP) pattern: steps one and two build the Model and View descriptions, while step three implements the Presenter layer that binds inputs, invokes the CLI, and updates outputs. Once Step one has been (manually) completed, steps two and three are fully automated. The decoupled MVP design and platform-specific generator modules enable reuse of logic, portability across ecosystems, and significant reductions in engineering effort for complex interactive applications.
+  We primarily use our workflow to generate GUI in structural bioinformatics for CLI executables from the Structural Bioinformatics Library (SBL), targeting three platforms, namely VMD, Pymol and Web servers.
+  The workflow can be used as a guideline, while its implementation available in the package Plugin_manager from the SBL, see https://sbl.inria.fr/doc/Plugin_manager-user-manual.html.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present a workflow and associated toolkit to automate the creation of graphical user interfaces (GUI) for executables run from command line interfaces (CLI).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)</div>
+<div class="meta-line">Authors: Zhongpu Chen, Rujin Liang, Zhenzhu Chen, Long Shi, Bin Yao, Jinsheng Ba</div>
+<div class="meta-line">First: 2026-12-07T08:15:02+00:00 · Latest: 2026-12-08T10:02:47+00:00</div>
+<div class="meta-line">Comments: This is the extended version of our paper conditionally accepted at USENIX Security 2027, pending shepherd approval</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10582v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.10582v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Modern LLM applications increasingly rely on external resources, such as knowledge bases and agent skills, to enhance their capabilities. However, this reliance also exposes LLM application pipelines to new security risks. In this paper, we present a measurement study of an attack surface arising from three significant yet overlooked charset-processing gaps between security scanners and downstream consumers. Through an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK), we show that charset-induced violations of the &quot;what you scan is what you consume&quot; principle are widespread. By exploiting these gaps, we develop PoisonedChar, a mechanism-guided framework that systematically synthesizes charset-induced smuggling payloads through three attack vectors. In several evaluated settings, more than 80% of inputs blocked in plain text were allowed after transformation by PoisonedChar. We further investigate the charset-transformation mechanisms underlying these attacks and develop practical countermeasures, including a lightweight mojibake detector and general design principles for enhancing charset robustness in security scanners and LLM application pipelines.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Modern LLM applications increasingly rely on external resources, such as knowledge bases and agent skills, to enhance their capabilities.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">ARRANGE: Agentic Skills for Layering Vocals</div>
+<div class="meta-line">Authors: Henry Tan, Eidee Tan</div>
+<div class="meta-line">First: 2026-11-22T07:11:03+00:00 · Latest: 2026-12-08T08:59:41+00:00</div>
+<div class="meta-line">Comments: 9 pages, 2 figures, 3 tables. Accepted for oral presentation at the HUMANE-LLM workshop, ACM IUI 2027 (Helsinki). Code: https://github.com/htansetiawan/arrange ; project page: https://htansetiawan.github.io/arrange/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.29283v2">Abs</a> · <a href="https://arxiv.org/pdf/2611.29283v2">PDF</a> · <a href="https://github.com/htansetiawan/arrange">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a> · <a href="https://htansetiawan.github.io/arrange/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Adding a singing voice to an existing piano recording requires decisions about melody, syllable placement, pronunciation, timing, and vocal register. ARRANGE organizes this work as a sequence of agent skills with readable intermediate artifacts and composer approval checkpoints. An LLM translates instructions in plain English, notes played on a keyboard, and vocal references into local edits; deterministic scripts validate and apply those edits before open audio models render the result. The Score Canvas makes note, syllable, and pronunciation decisions inspectable and editable. In a benchmark of 16 revision requests, three draws per request, and five LLMs, typed edits achieved exact-change correctness of 0.83--0.98, compared with 0.33--0.69 for whole-plan rewriting without ARRANGE instructions. A separate score-editing benchmark and a first-person worked example examine the interaction between representations and corrections. Author listening evaluations further explore voice transfer and register selection, including 185 listening presentations across eight copied voices. These evaluations support the value of constrained editing and expose limits of both model execution and listening measures. The contribution is an interaction architecture for retaining musical decisions through inspectable intermediate representations, rather than a new singing model or evidence of general usability.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Adding a singing voice to an existing piano recording requires decisions about melody, syllable placement, pronunciation, timing, and vocal register.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">What Makes an Agent Skill Effective?</div>
+<div class="meta-line">Authors: Md Juhaer Adittya Pasha, Yash Ram Nimbalkar, Aishwarya Pramod Sawant, Parthosarothi Mahottam, Xiao Cheng</div>
+<div class="meta-line">First: 2026-12-08T08:25:06+00:00 · Latest: 2026-12-08T08:25:06+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12725v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12725v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Agent skills, short natural-language documents that a coding agent reads before it begins work, are now distributed publicly in large numbers, yet they are written by intuition, and there is little evidence on which of their parts improve performance. We present a controlled leave-one-out ablation of skill components. For each task, one skill with four sections (procedure, examples, validation and recovery advice) is written, and six conditions are derived from it mechanically: the full skill, four variants that each omit exactly one section, and a no-skill baseline. We evaluate Claude Haiku 4.5 and Claude Sonnet 5 within Claude Code on 12 real GitHub issues from SWE-bench Lite and 12 purpose-built repositories seeded with QuixBugs defects, with six trials per configuration (1,728 fully logged runs). On SWE-bench Lite, a skill raises the resolved rate from 30.6% to 88.9% for Haiku 4.5 and from 80.6% to 100% for Sonnet 5, principally by directing the agent to the file that needs fixing; the weaker model with a skill outperforms the stronger model without one. On the purpose-built repositories, whose issues already name the affected package, a skill has no measurable effect on success. Removing a single section changes the pass rate by at most 6.9 points, too little to resolve with 12 tasks, but trajectory measures separate the sections: removing the procedure delays the first edit to the target file more than removing any other section (p &lt; 0.001), because the procedure is what converts a located defect into a repair. A skill&#x27;s effectiveness therefore depends on the information it supplies, on an ordered plan that turns that information into action, and on whether its prescribed actions can be executed in the agent&#x27;s environment. We derive guidance for skill authors, for teams that configure agents, and for the evaluation of skills.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Agent skills, short natural-language documents that a coding agent reads before it begins work, are now distributed publicly in large numbers, yet they are written by intuition, and there is little evidence on which of their parts improve performance.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Measuring the Mistakes: Evaluating Code Hallucinations in LLMs</div>
+<div class="meta-line">Authors: Ishan Kavathekar, Sriharini Margapuri, Kritin Maddireddy, Adithya Addepalli Casichetty, Ponnurangam Kumaraguru, Karthik Vaidhyanathan</div>
+<div class="meta-line">First: 2026-12-08T07:41:10+00:00 · Latest: 2026-12-08T07:41:10+00:00</div>
+<div class="meta-line">Comments: Accepted at EACL 2027 Main Conference</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12651v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12651v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large Language Models (LLMs) have shown strong capabilities in generating code from natural language, leading to their widespread adoption in modern software development through tools such as GitHub Copilot, Cursor, and Codex. However, these models are prone to generating code that often appears functional but deviates from the user&#x27;s intended requirement, a phenomenon known as code hallucination. Previous works on code hallucination have primarily examined code generation tasks, leaving other coding tasks underexplored. In this work, we conduct a systematic study of code hallucinations across four coding tasks, including code generation, debugging, refactoring, and editing. Furthermore, to analyze model behavior across programming languages, we study hallucinations in three widely adopted languages used in real-world systems: Python, C++, and Java. Finally, we introduce the Code Reliability Index (CRI), a task-agnostic and language-agnostic metric designed to quantify hallucination severity and code quality to assist practitioners in assessing the reliability of LLMs. Our results reveal that logic hallucinations constitute the majority of failures across tasks, reaching rates as high as 76.4%, while other hallucination types occur at rates of at most 20%. These findings suggest that, despite the widespread integration of LLMs into software development workflows, they remain insufficiently reliable for critical coding tasks, highlighting the need for robust mitigation strategies.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Large Language Models (LLMs) have shown strong capabilities in generating code from natural language, leading to their widespread adoption in modern software development through tools such as GitHub Copilot, Cursor, and Codex.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Match While Alive: A Survival View of On-Policy Trajectory Distillation</div>
+<div class="meta-line">Authors: Xinyang Liu, Tiansheng Wen, Zhengyuan Yang, Zhendong Wang, Lijuan Wang, Pan Li, Mingyuan Zhou</div>
+<div class="meta-line">First: 2026-12-08T06:29:59+00:00 · Latest: 2026-12-08T06:29:59+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12553v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12553v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">On-policy distillation (OPD) brings teacher supervision to student-generated prefixes, but its continued availability does not ensure that it remains equally relevant along each trajectory. Our analysis reveals differences in teacher recoverability across trajectories, while vanilla OPD treats teacher matching as an uninterrupted process along every rollout. We therefore formulate on-policy trajectory distillation as a survival problem with a latent lifetime for teacher matching. Marginalizing over the latent alive state converts the truncated matching objective into a survival-weighted formulation. This connects trajectory-level credit assignment to hazard modeling, with vanilla OPD recovered as the zero-hazard case. This framework admits a simple realization (Cox-OPD) based on a Cox proportional hazards model that combines a baseline hazard over prefix depth with observable student-teacher deviation. The accumulated hazard defines a trajectory-specific survival profile, allowing prefix history to shape how matching credit evolves along the rollout. Empirically, these weights reflect variation in independently measured teacher recoverability, and experiments on mathematical reasoning and code generation show gains in both single- and multi-teacher settings. Across all six single-teacher pairs, this survival-based extension improves average performance over vanilla OPD by 1.43 points on average, with 4B students gaining 2.13 points on average across four math benchmarks and both teacher settings. Ablations further highlight how the survival formulation structures the trade-off between credit horizon and trajectory separation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">On-policy distillation (OPD) brings teacher supervision to student-generated prefixes, but its continued availability does not ensure that it remains equally relevant along each trajectory.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SELAS: Self-Evolving Legal Agent System</div>
+<div class="meta-line">Authors: Mengbing Wang, Lei Lu, Qihao Qin, Xiaokun Chen</div>
+<div class="meta-line">First: 2026-12-08T06:29:23+00:00 · Latest: 2026-12-08T06:29:23+00:00</div>
+<div class="meta-line">Comments: 8 pages, 2 figures, 2 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12551v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12551v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Legal agents with lawyer-authored skills, typically is static, requiring substantial manual effort to design and update, limiting their ability to adapt to new queries. To address this limitation, we propose SELAS (Self-Evolving Legal Agent System) that iteratively refine main agent skills by diagnosing failures against ground-truth feedback and distilling generalizable heuristics, enabling continuous improvement. A meta-reasoning agent refines main agent&#x27;s skills through self-evolution driven by user feedback, adapting its workflow and reasoning traces. Experiments on Swiss legal Dataset LEXam shows that the method significantly improves performance, increasing recall from 0.262 to 0.452 and F1 from 0.161 to 0.349). These results demonstrate that our self-evolving skills law agents can autonomously acquire and refine domain-specific reasoning skills with minimal initial supervision, enabling continuous improvement through experience-driven adaptation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Legal agents with lawyer-authored skills, typically is static, requiring substantial manual effort to design and update, limiting their ability to adapt to new queries.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Versioned Transitive Dependency-Closure Binding and Operation-Time Effect Governance for Agent Skills: ClosureBound</div>
+<div class="meta-line">Authors: Genliang Zhu, Chu Wang</div>
+<div class="meta-line">First: 2026-09-05T06:27:52+00:00 · Latest: 2026-12-08T06:20:52+00:00</div>
+<div class="meta-line">Comments: 30 pages, 3 figures, 9 tables. Preprint</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2609.05920v2">Abs</a> · <a href="https://arxiv.org/pdf/2609.05920v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Agent Skills combine instructions with files, packages, tools, models, and services, so operational identity can exceed a signed directory. Recursive or lazy dependencies may change while root-level evidence remains valid, and different surfaces may reach the same durable effect. We present ClosureBound, a reference monitor that prevents authorization transfer across material changes to this heterogeneous closure. Its resolver commits typed graph nodes and topology. Each grant binds an exact closure root, effect ceiling, purpose/provenance, validity, and epochs. At durability, it re-resolves closure and state, normalizes the operation into an external-effect IR, and admits it only if a joint witness satisfies every bound. Supported equivalent paths share one ceiling. Assuming complete mediation and discovery, authenticated freshness, sound normalization, cryptographic binding, and authoritative linearization, we establish metadata non-authority, closure determinism, version non-inheritance, effect non-amplification, bound-value freshness, and path invariance. We do not establish program equivalence or remote-service honesty. A provider-free implementation matches 40 frozen lifecycle fixtures; 18 kernel contracts and six mutants cover binding and downgrade cases. Full-profile exploration reaches 84,608 states and 530,752 transitions without a declared invariant violation; six weakened profiles yield witnesses. A lexical audit of 549 public Skills (4,872 unique files) finds that 21 of 526 roots with bundled files name every non-manifest path verbatim, 67 contain links resolving outside their roots, and no root declares a frontmatter dependencies field. These observations motivate conservative closure discovery and define concrete targets for broader runtime, interoperability, efficacy, and production validation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Agent Skills combine instructions with files, packages, tools, models, and services, so operational identity can exceed a signed directory.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">XDOTP16: A Packed-INT16 Dot-Product Custom Instruction for a Five-Stage RISC-V Pipeline on a Zynq UltraScale+ FPGA</div>
+<div class="meta-line">Authors: Yu-Chen Chao, Chi-Chia Tseng, How-Rern Lin</div>
+<div class="meta-line">First: 2026-12-08T05:13:16+00:00 · Latest: 2026-12-08T05:13:16+00:00</div>
+<div class="meta-line">Comments: 7 pages, 3 figures, 13 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12488v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12488v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU). The operation itself matches the existing CORE-V instruction cv.dotsp.h, which we found only after implementation; the contribution is an end-to-end, measured integration into a small core. XDOTP16 is an R-type instruction in the custom-0 opcode space that executes in a single cycle in the EX stage on two DSP48E2 slices; the existing forwarding and hazard logic is reused without modification. The core also supports the Zbb bit-manipulation extension and the MUL instruction of RV32M. It is packaged as an AXI4-Lite IP and controlled from Python on the processing system. Verification combines an independently written Python ISA reference model with 12 directed testbenches, 64 riscv-arch-test cases, mutation testing, and cycle-by-cycle trace comparison on the board, and we report which layer exposed each problem we found. In RTL simulation, XDOTP16 speeds up dot-product, FIR, and 8x8 matrix-multiplication kernels by 1.53-1.81x over a scalar MUL-and-ADD baseline, entirely by shortening the dynamic instruction stream; per-repetition cycle counts measured on the board differ from simulation by at most 0.021%. A controlled out-of-context ablation over 12 implementation runs shows that the instruction costs two DSP48E2 slices, changes LUT and register counts by less than 1.5% at 100 MHz, and is not on the critical path. The full system meets timing at 100 MHz with a worst negative slack of +1.979 ns.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">A Survey on Temporal Knowledge Graph Completion: Taxonomy, Progress, and Prospects</div>
+<div class="meta-line">Authors: Jiapu Wang, Shirui Pan, Meikang Qiu, Linhao Luo, Bo Xiong, Xinghe Cheng, Yongli Hu, Baocai Yin, Zechao Li, Wen Gao</div>
+<div class="meta-line">First: 2023-08-04T16:49:54+00:00 · Latest: 2026-12-08T04:51:55+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2308.02457v2">Abs</a> · <a href="https://arxiv.org/pdf/2308.02457v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Temporal Knowledge Graphs (TKGs) encode time-stamped facts but suffer from incompleteness and temporal sparsity, motivating Temporal Knowledge Graph Completion (TKGC) to infer missing historical and unseen future facts. We organize methods by temporal objective into interpolation (recovering facts within the observed horizon) and extrapolation (forecasting beyond it). Interpolation challenges include tightly coupling temporal signals with graph dynamics, encoding temporal semantics (granularity, ordering, intervals, uncertainty), and preserving long-range dependencies under fixed windows. Extrapolation centers on robustness to noise, irregular sampling/missingness, and concept drift. We trace evolution from static to dynamic modeling, generalization, explainable reasoning, and LLM-augmented TKGC; synthesize benchmarks and evaluation protocols; and identify directions in multimodal TKGC, interpretability, and foundation models. We also catalog publicly available implementations and code resources, providing a concise roadmap toward scalable, robust, and temporally faithful TKGC.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Temporal Knowledge Graphs (TKGs) encode time-stamped facts but suffer from incompleteness and temporal sparsity, motivating Temporal Knowledge Graph Completion (TKGC) to infer missing historical and unseen future facts.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models</div>
+<div class="meta-line">Authors: Yucheng Zhang, Yuhang Zhou, Bo Peng, Yifan Wu, Zhuokai Zhao, Serena Li, Bruno Ribeiro, Lizhu Zhang, Mingyi Wang</div>
+<div class="meta-line">First: 2026-12-08T03:20:57+00:00 · Latest: 2026-12-08T03:20:57+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12385v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12385v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Looped language models (LoopLMs) increase effective depth by repeatedly applying shared Transformer blocks, offering a parameter-efficient approach to reasoning. While knowledge distillation provides a promising way for further enhancing their reasoning capabilities, conventional distillation does not explicitly account for their recurrent computation. In particular, readouts at different recurrent depths can generate reasoning trajectories with different lengths and structures. A single teacher trajectory may therefore provide uneven supervision across loops, while training only the final readout leaves intermediate loops without direct reasoning supervision. We introduce LoopDistill, a student-aware distillation framework that leverages trajectories generated at selected recurrent depths to construct depth-specific supervision targets. Each selected loop is supervised with a target adapted to its own reasoning behavior, while final-loop-anchored gradient alignment mitigates interference among depth-specific learning objectives. We evaluate LoopDistill on four mathematical reasoning benchmarks (AIME24, AIME25, AIME26, and OlympiadBench) and one code generation benchmark (LiveCodeBench v5), using Ouro-2.6B-Base as the student and Qwen3-30B-A3B or gpt-oss-20B as the teacher. Across the five benchmarks, LoopDistill achieves the highest average score with both teachers, outperforming the strongest baseline by 12.7 and 3.5 percentage points with Qwen3-30B-A3B and gpt-oss-20B, respectively.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Looped language models (LoopLMs) increase effective depth by repeatedly applying shared Transformer blocks, offering a parameter-efficient approach to reasoning.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation</div>
+<div class="meta-line">Authors: Hao Zhou, Quanjun Zhang, Jingzhou Chen, Weifeng Sun, Liang Xiao</div>
+<div class="meta-line">Venue: AAAI</div>
+<div class="meta-line">First: 2026-12-08T03:10:07+00:00 · Latest: 2026-12-08T03:10:07+00:00</div>
+<div class="meta-line">Comments: Accepted to the 41st Annual AAAI Conference on Artificial Intelligence, AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12374v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12374v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Large language models (LLMs) have made substantial progress in general code generation, yet their code-generation capabilities in scientific domains, particularly on real-world geospatial tasks, remain insufficiently evaluated. To address this gap, we introduce GeoCodeBench, a real-world benchmark for geospatial code generation. It comprises 178 end-to-end tasks reconstructed from real open-source projects and covers four core categories of geospatial applications. Each task provides a natural-language specification, real geospatial input data, and a reproducible Docker environment, together with a dedicated evaluator for validating the results. Models must generate code that completes the full processing workflow and produces the required geospatial data products. We evaluate 11 state-of-the-art LLMs and two agent frameworks. Even the best-performing model-agent configuration achieves a correctness pass rate below 58%, revealing clear limitations of current code-generation systems on real-world geospatial tasks. GeoCodeBench provides a reproducible testbed for identifying these capability boundaries, and we hope it will advance the development of LLMs and agents for scientific code generation, particularly in the geospatial domain.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Large language models (LLMs) have made substantial progress in general code generation, yet their code-generation capabilities in scientific domains, particularly on real-world geospatial tasks, remain insufficiently evaluated.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">MaxSail: Navigating the Sea of Web Information with Agentic Search</div>
+<div class="meta-line">Authors: Mone Marina, Yuepeng Sheng, Yibo Liu, Tian Zhao, Xingye Chen, Xingran Zhao, Yongshun Zhang, Yizhang Chen, Yuwei Huang, Anxiang Zeng</div>
+<div class="meta-line">First: 2026-12-08T02:57:45+00:00 · Latest: 2026-12-08T02:57:45+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12367v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12367v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present MaxSail, an agentic search system for sustained, evidence-grounded open-web research. MaxSail combines capability-oriented mid-training with post-training on challenging, verifiable tasks built through answer-first knowledge-graph construction and question auditing. Supervised fine-tuning (SFT) aligns tool-use trajectories, while reinforcement learning improves task resolution and efficiency. Controlled 9B SFT comparisons show that our data yields higher average success than both original and refined open-source alter- natives, while its longer training trajectories do not lead to more evaluation rounds. Our context-management method VeriMax guides inference-time exploration with answer verification. We evaluate 4B, 9B, and 35B-A3B models across search benchmarks. Under AVG@8 evaluation, the 35B-A3B model with VeriMax achieves 86.9% on BrowseComp, 90.7 F1 on DeepSearchQA, and 48.3% on held-out LoHoSearch. Multi-agent search further improves performance across multiple benchmarks. MaxSail also achieves the fewest tool-use rounds and highest tool-call compression ratio among the compared agents. Reinforcement learn- ing reduces both rounds and tool calls relative to SFT</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present MaxSail, an agentic search system for sustained, evidence-grounded open-web research.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Hypercomplex Operational Latent Spaces</div>
+<div class="meta-line">Authors: Scott H. Hawley, Joseph P. Miller, Eleonora Grassucci, Danilo Comminiello</div>
+<div class="meta-line">First: 2026-12-07T23:38:56+00:00 · Latest: 2026-12-07T23:38:56+00:00</div>
+<div class="meta-line">Comments: 10 pages, 7 figures, accepted for UniReps 2026 workshop</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.12214v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.12214v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">When learned transformations are applied in sequence, the embedding produced by one operator becomes the input to the next, allowing errors to propagate across steps. To learn transformations for such sequences from single-step examples, we introduce Hypercomplex Operational Latent Spaces (HOpLaS). Building on Operational Latent Spaces, HOpLaS combines a learned map into an operational space with parameterized hypercomplex (PH) operators that transform real-valued embeddings within that space. HOpLaS learns the multiplication rule in a hypercomplex domain of dimension $n$, where the order $n$ is a model hyperparameter. Experiments on image representations and knowledge graphs test repeated application, composition to query relations withheld during training, and reuse of a fixed operator with a newly learned input map. We compare HOpLaS with PH operators with counterparts using quaternion-based operators, affine similarities with orthogonal cores, and dense matrix operators. Results show that HOpLaS maintains higher class accuracy than the tested dense and rotation-based baselines under repeated image transformations and gives the strongest retrieval at longer horizons when a single relation operator is applied repeatedly. Across the experiments, multi-step accuracy varies with the choice of operator and can also vary across learned representations for the same operator family.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">When learned transformations are applied in sequence, the embedding produced by one operator becomes the input to the next, allowing errors to propagate across steps.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">MonteBianco: an LLM pipeline to translate the Xiangshan CPU from Chisel to readable SystemVerilog</div>
+<div class="meta-line">Authors: Pasquale Davide Schiavone, Francesco Conti, Davide Rossi, Luca Benini</div>
+<div class="meta-line">First: 2026-11-30T11:27:27+00:00 · Latest: 2026-12-07T20:34:00+00:00</div>
+<div class="meta-line">Comments: v2: corrected author name order in metadata; no content changes</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.04389v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.04389v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Open-source RISC-V cores like XiangShan are written in Chisel, and whose firtool backend ultimately emits flattened, monomorphized SystemVerilog (SV), which is hard to read and maintain, and unsuitable for hardware ownership. This paper presents MonteBianco, a verification-gated LLM pipeline built with Claude Code translating XiangShan Kunminghu (MinimalConfig, commit 8604d87ff) into readable, synthesizable SV. 724 Chisel classes and 1,842 FIRRTL modules became 695 design SV modules, 30 verification companions, and 480 packages (6.2x smaller), with 1,617 unbounded Sequential Equivalence Checking (SEC) proofs and zero failures. Cheshire integration and a Spike lock-step RVA23 campaign (88.88% expression coverage, 0 divergences in 7,600 pairs) verified fidelity and found 55 bugs present in the design.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Open-source RISC-V cores like XiangShan are written in Chisel, and whose firtool backend ultimately emits flattened, monomorphized SystemVerilog (SV), which is hard to read and maintain, and unsuitable for hardware ownership.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization</div>
+<div class="meta-line">Authors: Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen</div>
+<div class="meta-line">First: 2026-12-04T18:31:24+00:00 · Latest: 2026-12-07T19:20:48+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07926v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.07926v2">PDF</a> · <a href="https://github.com/Xinyu-XC/underpar">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%). Code: https://github.com/Xinyu-XC/underpar.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding</div>
+<div class="meta-line">Authors: Amir Aghdam, Shawn Bonk, Mahdi Alizadeh</div>
+<div class="meta-line">First: 2026-12-07T18:53:35+00:00 · Latest: 2026-12-07T18:53:35+00:00</div>
+<div class="meta-line">Comments: 10 pages, 4 figures, 3 tables. Code and demo: https://amir-aghdam.github.io/MedNav/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11687v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11687v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://amir-aghdam.github.io/MedNav/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year. We present MedNav, which grounds large language model (LLM) reasoning in an executable knowledge graph compiled from coding guidelines. The LLM acts as an agent that can only navigate the graph through tools, quoting the note for each fact it records; a deterministic executor selects the codes, enforces every encoded rule, and asks the surgeon a targeted question wherever a deciding fact remains unresolved. A clinical workspace shows coders the navigation path as a reviewable reasoning trace and lets surgeons answer questions with one tap; the graph works with any compatible LLM without fine-tuning. On 1,965 real operative notes from Jefferson Health neurosurgery, with four open-weight models served on-premise, MedNav improves micro-F1 over retrieval augmentation by 3.9 to 25.0 points, reaching 74.6, with no NCCI, add-on, or unit-limit violations, and once an oracle answers its questions from the billed codes, its output includes every billed code for up to 71% of notes. MedNav is open source and planned for deployment at Jefferson Health.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interacting billing rules that change every year.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering</div>
+<div class="meta-line">Authors: Hongjin Chen, Liangwei Qin, Weicheng Feng, Shaojie Ren, Jingwen Sun, Zezhi Liu, Liang Xu, Tonghua Su, Chen Gao, Yong Li, Zhibo Chen</div>
+<div class="meta-line">First: 2026-11-30T17:44:56+00:00 · Latest: 2026-12-07T18:33:31+00:00</div>
+<div class="meta-line">Comments: Project page: https://chenhongjin811.github.io/NavCWM/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.41729v4">Abs</a> · <a href="https://arxiv.org/pdf/2611.41729v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://chenhongjin811.github.io/NavCWM/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Language-guided mobile navigation benefits from world models that forecast future egocentric views before acting. However, mode collapse and weak cross-domain generalization persist in navigation video world models built on pixel or latent representations. Rethinking world modeling from the perspective of robot simulation, we introduce Navigation Code World Model (NavCWM). Just as simulation separates programmatic scene modeling from sensor rendering, this training-free architecture decouples semantic path planning from visual rendering via executable 3D code. From partial egocentric observations, our agent harness synthesizes scene code with separate visual and collision layers. Closed-loop verification iteratively refines this code against visual, geometric, semantic, and reachability constraints before path planning. The verified program drives two rendering back ends: proxy-conditioned video generation and 3D Gaussian Splatting (3DGS). On Target-Bench, NavCWM raises a frozen video generator&#x27;s weighted overall trajectory score from 0.277 to 0.503, surpassing the fine-tuned reference. The same scene proxies transfer zero-shot to two other renderers with comparable performance. In real-world 3DGS scans, this executable spatial memory improves semantic navigation success rate over episodic retrieval with fewer LLM tokens. To our knowledge, NavCWM is the first navigation code world model, pointing toward interpretable, verifiable, and generalizable world modeling for mobile robots.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Language-guided mobile navigation benefits from world models that forecast future egocentric views before acting.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">KnowsTFM: Towards Knowledge-Grounded Tabular Foundation Models</div>
+<div class="meta-line">Authors: Boshko Koloski, Xiangjian Jiang, Senja Pollak, Blaž Škrlj, Mateja Jamnik, Nikola Simidjievski</div>
+<div class="meta-line">First: 2026-06-29T13:06:48+00:00 · Latest: 2026-12-07T16:24:59+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.30258v2">Abs</a> · <a href="https://arxiv.org/pdf/2606.30258v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Tabular foundation models have advanced deep learning for tabular data by achieving strong performance across many tasks. However, adapting these methods to data-scarce domains is challenging. Many such domains provide curated relational knowledge in the form of knowledge graphs and bases, but how to use this knowledge to improve and steer specialist tabular foundation models remains unclear. We address this problem through Knowledge-informed fine-tuning of Tabular Foundation Models (KNOWSTFM), which incorporates relational knowledge directly into feature attention. We evaluate the approach across controlled nanoscale TabPFN checkpoints and the frontier TabPFN-v3 model to study when external structure improves downstream adaptation. During fine-tuning, we use structural priors derived from knowledge graphs to guide feature-to-feature attention, encouraging interactions between features linked in the graph. Our results on 42 biomedical and 13 cross-domain datasets show that this approach yields meaningful gains over standard fine-tuning in domain-specific tasks that depend on model scale and that, at nanoscale, matched controls attribute largely to the sparsity of the prior, while maintaining competitive performance on general-domain tasks.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Tabular foundation models have advanced deep learning for tabular data by achieving strong performance across many tasks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">AHEAD: Association Hypergraph Enhanced Adaptive Dual-pathway Reasoning for Temporal Knowledge Graph Extrapolation</div>
+<div class="meta-line">Authors: Wenlong Liu, Boyan Liu, Shiqi Fan, Wen Hua</div>
+<div class="meta-line">First: 2026-12-07T14:57:11+00:00 · Latest: 2026-12-07T14:57:11+00:00</div>
+<div class="meta-line">Comments: Published in Proceedings of the 27th International Conference on Web Information Systems Engineering (WISE 2026)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11236v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11236v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Temporal knowledge graph extrapolation predicts future events from historical snapshots. Existing methods rely on direct historical evidence under the query pattern, overlooking associative signals from semantically or behaviorally related relations that can also reveal latent tendencies, especially when direct historical context is limited. To exploit such associative evidence, we propose AHEAD, an Association Hypergraph Enhanced Adaptive Dual-pathway model for TKG extrapolation. AHEAD encodes recent entity-level behavioral profiles via a Local-context Encoder and aggregates full history evidence via a Global-context Encoder. An Association Hypergraph enhances the Global-context Encoder with subject-aware supplementary events and hypergraph-guided attention biases to calibrate their contributions. A Distillation-driven Hypergraph Updater further keeps the association structure adaptive by feeding reliable local relation co-occurrence signals back to continuously update the hypergraph. Experiments on three ICEWS benchmarks show that AHEAD consistently outperforms competitive baselines.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Temporal knowledge graph extrapolation predicts future events from historical snapshots.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">ReA-Bench: Benchmarking Responsible Agent Auditing</div>
+<div class="meta-line">Authors: Zipeng Ye, Shenyu Dai, Yong Xie, Kun Wang, Jiyang Guan, Zhikai Chen, Jiaqi Weng, Jialing Tao, Hui Xue</div>
+<div class="meta-line">First: 2026-11-12T09:01:24+00:00 · Latest: 2026-12-07T14:15:09+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2611.16493v5">Abs</a> · <a href="https://arxiv.org/pdf/2611.16493v5">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">As agents perform tasks autonomously in local and cloud environments, auditing their execution trajectories can help service providers identify risks and improve agent harnesses and foundation models. Our analysis of production and red-team trajectories shows that some risks are repeatedly missed across auditing configurations. Overall recall obscures which risks are missed and whether higher recall comes with more false positives on legitimate behavior. Existing benchmarks offer limited insight into these failures. Generated trajectories can contain inconsistent tool calls and responses, conspicuous risky actions, or repetitive attack patterns. Grouping results by risk type also makes it difficult to tell whether auditors overlooked evidence, accepted an unsupported conclusion, or lacked information needed to make a judgment.
+  We introduce ReA-Bench, a diagnostic benchmark for auditing responsible agent behavior. It organizes auditing challenges into six tiers: internal safety knowledge, contradictions within trajectories, evidence retrieval in long contexts, verification of sources and reasoning, indirect steering, and missing information. It includes challenging benign cases in which actions resemble risky ones but are consistent with the task and its authorization. It also provides paired trajectory versions to test whether auditors detect the same risks more reliably when the trajectory is shortened or missing information is supplied. Most samples are drawn from real production trajectories, with scenarios manually selected and adapted to preserve realistic tasks and risks that could plausibly arise during execution.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">As agents perform tasks autonomously in local and cloud environments, auditing their execution trajectories can help service providers identify risks and improve agent harnesses and foundation models.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Code Currents: Visualizing Drift in How a Codebase Is Produced</div>
+<div class="meta-line">Authors: Camilo Chacón Sartori</div>
+<div class="meta-line">First: 2026-12-07T13:52:01+00:00 · Latest: 2026-12-07T13:52:01+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11109v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11109v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Code-generating agents now build whole repositories faster than their changes can be read one by one, and the author on a commit no longer says what produced the code. Code Currents draws that process as a disc. Each file is an orbit and each commit a bead. Fixed scales let the disc show drift as a sustained departure from a reference. We measure overlap and separation of marks in the rendered discs. Two vision-language models correctly classified all 24 Rust repositories on a sheet as human-written or agent-built in 18 of 21 sessions with discs, including at 120 by 90 pixels per repository, and in 3 of 33 with flat charts of the same measurements. Disc sheets required less than one-twentieth as many input tokens as the same measurements presented as text. Fifteen of sixteen agent-built repositories had a higher median number of lines changed per commit than any of the 34 human-written repositories. In one planned case, a computed alarm triggered a fork at commit 32. Applying the alarm rule to three models&#x27; retrospective responses to the discs reproduced the trigger point. At commit 172, the share of code files exceeding the complexity threshold was 2.1% in the redirected branch and 80.6% in the other branch.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Code-generating agents now build whole repositories faster than their changes can be read one by one, and the author on a commit no longer says what produced the code.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design</div>
+<div class="meta-line">Authors: Dongzhan Zhou, Xinchi Zhou, Ming Yang, Gang Wu, Wanli Ouyang, Weinan Zhang</div>
+<div class="meta-line">First: 2026-12-07T13:50:16+00:00 · Latest: 2026-12-07T13:50:16+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11103v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11103v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Robot-use agents (RUAs) built on large language models solve diverse manipulation tasks without task-specific training, but remain too slow for practical deployment: a single episode often takes tens of minutes, with roughly 80% of total time spent in single-stream token decoding. Optimizing the agent harness alone cannot deliver deployable speed without dedicated low-latency serving. We therefore co-design both the accelerator and the agent harness around this memory-bandwidth bottleneck. On the chip side, we design RUAcc-3D, a realizable 3D-stacked accelerator placing DRAM directly above 128 cores (64 TB/s), paired with co-designed kernels that sustain over 96% of 3D DRAM bandwidth in decode and up to 67.8% whole-chip Tensor MFU in prefill; in architectural simulation, it decodes one stream at about 3,300 tokens per second across contexts up to 640K tokens and retains 85% of its decode speed at one third of its compute-clock frequency. Because decode still dominates on RUAcc-3D, we pair it with a general, stateless tool layer that computes geometry from public observations, refuses unsafe or unreachable actions before execution, and stabilizes low-level motion inside the executor. Evaluated on open-weight DeepSeek-V4.1-Flash, the tool layer raises RoboDojo leaderboard success rate from 11.1% to 29.4% while cutting decode tokens per success by 65%. Combined with RUAcc-3D, inference time per successful task drops on RoboDojo from about 160 minutes on the official API to about 8 minutes on RUAcc-3D and under 3 minutes with the tool layer (56.4x total speedup), and on LIBERO-Pro from about 11 minutes to under half a minute (22.2x total speedup).</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Robot-use agents (RUAs) built on large language models solve diverse manipulation tasks without task-specific training, but remain too slow for practical deployment: a single episode often takes tens of minutes, with roughly 80% of total time spent in single-stream token decoding.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">ReFuzzRTL: Fuzzing RISC-V RTL with Reinforcement Learning and Mined Assertions</div>
+<div class="meta-line">Authors: Mohammad Reza Heidari Iman, Oscar Francisco Lopez Carrasco, Giorgio Di Natale</div>
+<div class="meta-line">First: 2026-12-07T13:38:25+00:00 · Latest: 2026-12-07T13:38:25+00:00</div>
+<div class="meta-line">Comments: 12 pages, 3 figures, this is a preprint paper, not yet published</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11070v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11070v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Modern hardware verification faces escalating challenges as processor designs grow increasingly complex, with traditional verification approaches struggling to provide adequate design behavior coverage while maintaining efficiency. Random testing fails to systematically explore critical corner cases, whereas formal verification suffers from scalability limitations and requires significant manual effort. Furthermore, emerging machine learning-guided verification techniques are limited by the lack of high-quality assertion datasets and intelligent stimulus generation strategies. This paper presents ReFuzzRTL, a reinforcement learning-based RTL fuzzing framework that combines intelligent mutation selection with adaptive assertion processing and validation. Our framework introduces two key innovations: (i) a Multi-Armed Bandit mutation engine (UCB1, $\varepsilon$-greedy) that dynamically optimizes stimulus generation, and (ii) a systematic assertion fault-tagging and filtering procedure that identifies potentially unreliable mined assertions. Together, these components enable adaptive mutation selection and provide complementary property-level validation during fuzzing. Evaluation on three RISC-V processor architectures (Boom, Rocket, and CVA6) demonstrates improvements in coverage and differential-mismatch detection efficiency, together with successful detection of all nine injected Hardware Trojans. In addition to immediate verification gains, ReFuzzRTL establishes an open research platform with automated reporting and standardized datasets to support future ML-assisted verification. ReFuzzRTL thus advances RTL verification by delivering both practical improvements in fuzzing effectiveness and a long-term foundation for intelligent, data-driven hardware verification.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Modern hardware verification faces escalating challenges as processor designs grow increasingly complex, with traditional verification approaches struggling to provide adequate design behavior coverage while maintaining efficiency.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It</div>
+<div class="meta-line">Authors: Haoyu Wang, Zhiyu Yang, Zhen Wang, Hanqing Wang, Kaichen Huang, Shuo Wang, Bo An</div>
+<div class="meta-line">First: 2026-12-07T13:16:19+00:00 · Latest: 2026-12-07T13:16:19+00:00</div>
+<div class="meta-line">Comments: 36 pages, 10 figures, 27 tables. Code: https://github.com/R0k1e/vendor-onboarding</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.11030v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.11030v1">PDF</a> · <a href="https://github.com/R0k1e/vendor-onboarding">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Language agents are now given work that runs far longer than one context window. Such work depends on state, what has been received, decided and promised so far, and agent systems hold it by compacting the context and by letting the agent write files. Whether held state stays correct is hard to study: in existing long-horizon benchmarks a failure may come from a hard step or from wrong state, and worlds that react to the agent leave no matched runs to compare. We present Vendor Onboarding, a scalable, controllable testbed in which every step is easy on its own, the amount of state is set by parameters, and a fixed stream of events gives every action a reference. Evaluating four frontier models in four agent harnesses, we find two failure patterns: one model misses required actions as its context grows, and the others act on wrong values, some from records and programs they wrote themselves. Controlled interventions show that compaction ends the first pattern but leaves the second, and that an agent follows its own record even after the record is silently edited. These results indicate that harnesses should check the state an agent holds against its source, not only preserve it.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Language agents are now given work that runs far longer than one context window.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">&quot;Share the Skill but Keep the Know-How&quot;: Selective Remote Execution for Agent Skills</div>
+<div class="meta-line">Authors: Qianli Wang, Huayong Wan, Yufei Ning, Junchao Wu, Boyang Ma, Lei Zhang, Biwei Yan, Yue Zhang</div>
+<div class="meta-line">First: 2026-12-04T15:28:55+00:00 · Latest: 2026-12-07T13:15:18+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.07652v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.07652v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Agent Skills enable large language model (LLM) agents to reuse domain expertise, but distributing Skills exposes proprietary logic, while hosting entire Skills remotely increases seller-side computational costs. Our key insight is that a Skill&#x27;s core functionalities directly realize its advertised capabilities and can be separated from auxiliary operations. We present SkillSplit, a framework that automatically partitions existing Agent Skills to protect core functionalities while preserving local execution. SkillSplit identifies core functionalities across natural-language instructions and executable scripts, derives service interfaces, and rewrites Skills to invoke protected operations on demand. Across eight task categories, two agent-model combinations, and four deployment settings, disabling core access eliminates all observed full-task completion gains and reduces aggregate subgoal scores by 39.6%. With core access enabled, SkillSplit retains 98.5% of the complete Skills&#x27; aggregate subgoal score while reducing seller-side CPU consumption in all evaluated comparisons.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Agent Skills enable large language model (LLM) agents to reuse domain expertise, but distributing Skills exposes proprietary logic, while hosting entire Skills remotely increases seller-side computational costs.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples</div>
+<div class="meta-line">Authors: Afshin Sadeghi, Sebastian Schmidt, Sujan Sai Gannamaneni, Michael Mock</div>
+<div class="meta-line">Venue: www</div>
+<div class="meta-line">First: 2026-12-03T19:25:27+00:00 · Latest: 2026-12-07T13:01:06+00:00</div>
+<div class="meta-line">Comments: Accepted at Findings of EACL 2027. Code: https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning ; data: https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs ; interactive page: https://www.afshn.com/research/evidential-graph-reasoning/</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.06456v2">Abs</a> · <a href="https://arxiv.org/pdf/2612.06456v2">PDF</a> · <a href="https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning">Code1</a> · <a href="https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs">Code2</a> · <a href="https://huggingface.co/huggingface">Code3</a> · <a href="https://www.afshn.com/research/evidential-graph-reasoning/">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model&#x27;s generation, so each fact&#x27;s influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact&#x27;s contribution can improve the factual consistency of large language models (LLMs).
+  We propose Evidential Graph Reasoning, a Dempster-Shafer reasoner over knowledge-graph triples that (i) attributes graded support and refutation to each fact, (ii) fuses them through compositional soft-logic operators, and (iii) abstains and defers when the fused mass supports no verdict. The aggregation is an explicit computation, so each fact&#x27;s contribution to the outcome is inspectable rather than inferred.
+  Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model&#x27;s generation, so each fact&#x27;s influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">GUAVA: GUiding Adaptation to Virtually Any Modality</div>
+<div class="meta-line">Authors: Michelle Li, Milan Ganai, Marco Pavone</div>
+<div class="meta-line">First: 2026-12-07T12:31:25+00:00 · Latest: 2026-12-07T12:31:25+00:00</div>
+<div class="meta-line">Comments: 27 pages, 8 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10961v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.10961v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The physical world contains a wide range of modalities that are largely absent from foundation model pre-training, many of which may never be represented in internet-scale datasets. While modern foundation models have demonstrated increasing effectiveness in limited-data settings, it remains unclear whether these capabilities extend beyond text and images. To this end, we investigate modality onboarding, the adaptation of pre-trained models to novel input and output spaces. We specifically study how to best use the weights of a large pre-trained model to improve performance on low-data prediction challenges. Our study focuses on five such modalities: force, embodied navigation, EMG to pose, olfaction, and molecular toxicity. We systematically compare in-context, parametric, and agentic harness methods alongside specialist baselines across data budgets ranging from as few as 16 examples to full datasets. We find that leveraging the general knowledge of foundation models is not straightforward when inputs are unfamiliar. Across modalities, in-context methods alone provide limited benefits, while parametric methods and agentic harnesses enable substantially stronger adaptation. We also study scaling curves to quantify how difficult it is to learn each modality and how data-efficiently each method learns, and then identify specific design choices that facilitate onboarding new modalities. Together, these findings provide practical guidance for GUiding Adaptation to Virtually Any (GUAVA) new modality. More broadly, we view modality onboarding as a promising path toward foundation models that keep learning after training. As LLMs increasingly become the common interface to new sensors and data sources, the ability to adapt in a data-efficient manner to previously unseen modalities could be central to building general-purpose intelligent systems.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The physical world contains a wide range of modalities that are largely absent from foundation model pre-training, many of which may never be represented in internet-scale datasets.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SAG-Agent: Enabling Long-Horizon Reasoning in Strategy Games via Dynamic Knowledge Graphs</div>
+<div class="meta-line">Authors: Chenwei Tang, Lin Long, Xinyu Liu, Jingyu Xing, Rong Xiao, Zizhou Wang, Joey Tianyi Zhou, Jiawei Du, Liangli Zhen, Jiancheng Lv</div>
+<div class="meta-line">First: 2025-10-17T02:53:06+00:00 · Latest: 2026-12-07T11:14:46+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2510.15259v4">Abs</a> · <a href="https://arxiv.org/pdf/2510.15259v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Most commodity software lacks accessible Application Programming Interfaces (APIs), requiring autonomous agents to interact solely through pixel-based Graphical User Interfaces (GUIs). In this API-free setting, large language model (LLM)-based agents face severe efficiency bottlenecks: limited to local visual experiences, they make myopic decisions and rely on inefficient trial-and-error, hindering both skill acquisition and long-horizon planning. To overcome these limitations, we propose SAG-Agent, an experience-driven learning framework that structures an agent&#x27;s raw pixel-level interactions into a persistent State-Action Graph (SAG). SAG-Agent mitigates inefficient exploration by topologically linking functionally similar but visually distinct GUI states, constructing a rich neighborhood of experience that enables the agent to generalize from a diverse set of historical strategies. To facilitate long-horizon reasoning, we design a novel hybrid intrinsic reward mechanism based on the graph topology, combining a state-value reward for exploiting known high-value pathways with a novelty reward that encourages targeted exploration. This approach decouples strategic planning from pure discovery, allowing the agent to effectively value setup actions with delayed gratification. We evaluate SAG-Agent in two complex, open-ended GUI-based decision-making environments (Civilization V and Slay the Spire), demonstrating significant improvements in exploration efficiency and strategic depth over the state-of-the-art methods.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Most commodity software lacks accessible Application Programming Interfaces (APIs), requiring autonomous agents to interact solely through pixel-based Graphical User Interfaces (GUIs).</div>
+</details>
+</div>
+<div class="card">
+<div class="title">The Hitchhiker&#x27;s Guide to Agentic AI: From Foundations to Systems</div>
+<div class="meta-line">Authors: Haggai Roitman</div>
+<div class="meta-line">First: 2026-06-22T17:48:54+00:00 · Latest: 2026-12-07T09:11:21+00:00</div>
+<div class="meta-line">Comments: version 1.5</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.24937v4">Abs</a> · <a href="https://arxiv.org/pdf/2606.24937v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">The Hitchhiker&#x27;s Guide to Agentic AI is a comprehensive practitioner&#x27;s reference for building autonomous AI systems, covering the full stack from first principles to production deployment. The central thesis: building great agentic systems requires understanding every layer of the pipeline, not just one. The book opens with the LLM substrate (transformer architecture, GPU systems, SFT, LoRA, MoE, compression, and inference optimization) and RL basics. It then develops the alignment and reasoning layer: RLHF, PPO, DPO and its variants, GRPO, reward modeling, System One models for calibrated decisions, training infrastructure at scale, and RL for large reasoning models (chain-of-thought, test-time scaling). The second half is devoted to agentic AI proper: agentic training and trajectory-based RL, synthetic data engines and automated curricula, RAG and Agentic RAG, memory systems (in-context, external, episodic, and semantic), context engineering and enterprise semantics, agent harness design, loop engineering, graph-based orchestration, agentic environments and benchmarks, and a taxonomy of agent design patterns covering security, red teaming, and gateway infrastructure. Inter-agent coordination is covered in depth: the Model Context Protocol (MCP), agent skills and tool use, the Agent-to-Agent (A2A) protocol, and multi-agent architectures spanning centralized, decentralized, and hierarchical topologies. The book concludes with agent development frameworks, durable agent runtimes and production AgentOps, agentic UI design, evaluation methodology (non-deterministic evaluation, reasoning collapse, LLM-as-Judge), and the regulatory environment (EU AI Act, California SB 942) as an engineering requirement. Chapters pair theory with implementation guidance and primary-literature references, most with executable notebooks; a 138-question quiz bank and a quick reference support self-study.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">The Hitchhiker&#x27;s Guide to Agentic AI is a comprehensive practitioner&#x27;s reference for building autonomous AI systems, covering the full stack from first principles to production deployment.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">BioWSP: LLM Agents are Strong Weight-space Programmers for Diverse Biomedical ML Tasks</div>
+<div class="meta-line">Authors: Yucheng Yuan, Shuying Cao, Fang Wu, Shuaike Shen, Jiayuan Zhang, Junhao Zhang, Ruoan Cao, Yuanbo Pang, Xiaomin Li, Yucheng Wang, Hangrui Bi, Sai Praneeth Karimireddy, Lei Xing</div>
+<div class="meta-line">First: 2026-12-07T07:48:45+00:00 · Latest: 2026-12-07T07:48:45+00:00</div>
+<div class="meta-line">Comments: 37 pages</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10537v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.10537v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Can a language model write a working ML predictor, weight by weight, from what it knows? We introduce BioWSP, an agent harness and evaluation suite for biomedical weight-space programming (WSP). From a task card with no training examples, an agent writes every weight of a prescribed network, sees at most N aggregate development reports, and is evaluated on hidden test data. Across 74 tasks in 24 biomedical domains, models constructed by LLM agents without training examples or feedback outperform expert rules in most comparisons and match models trained on dozens to hundreds of labels per class. We additionally show that these models generalize to external datasets without any target feedback, matching or exceeding source-trained references on most of ten targets. Inspection of the written programs and weights reveals sparse, interpretable marker and motif computations, even in 20M-parameter residual networks. Greater network size yields no consistent gain, while limited aggregate feedback generally improves performance. Taken together, these results demonstrate that LLMs can turn biological knowledge into inspectable, transferable predictors that run without the LLM at inference.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Can a language model write a working ML predictor, weight by weight, from what it knows?</div>
+</details>
+</div>
+<div class="card">
+<div class="title">MuR2: Mutually Guided Retrieval and Reasoning in GraphRAG for Knowledge Graph Question Answering</div>
+<div class="meta-line">Authors: Qian Guo, Yajing Wu, Yongqiang Tang, Wensheng Zhang</div>
+<div class="meta-line">First: 2026-12-07T07:15:50+00:00 · Latest: 2026-12-07T07:15:50+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10481v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.10481v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Graph-based Retrieval-Augmented Generation (GraphRAG) supports Knowledge Graph Question Answering (KGQA) by retrieving relational evidence with a Graph Neural Network (GNN) for Large Language Model (LLM) reasoning. However, in most GraphRAG frameworks, retrievers and LLM reasoners often make key decisions at separate stages, which can leave evidence selection semantically misaligned with the reasoner&#x27;s interpretation of the question. To this end, we propose MuR2 (Mutually Guided Retrieval and Reasoning), which uses language semantics to guide GNN retrieval and retrieved relations to guide LLM question decomposition. Specifically, to provide feature-level semantic supervision beyond answer-entity labels, MuR2 aligns projected final states of reachable correct-answer entities with frozen semantic features during training. Further, we combine entity scores with maximum accumulated path relevance in both the intermediate ranking loss and final candidate ranking. In turn, MuR2 constructs reference questions from retrieved path facts and selects them by question relevance and candidate rank, helping the LLM formulate subquestions that correspond to the available graph evidence. Extensive experiments on KGQA benchmarks demonstrate the effectiveness of MuR2, achieving state-of-the-art performance in both H@1 and F1 among the compared GraphRAG methods under identical settings.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Graph-based Retrieval-Augmented Generation (GraphRAG) supports Knowledge Graph Question Answering (KGQA) by retrieving relational evidence with a Graph Neural Network (GNN) for Large Language Model (LLM) reasoning.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">EvoSkill: Automated Skill Discovery for Multi-Agent Systems</div>
+<div class="meta-line">Authors: Salaheddin Alzubi, Noah Provenzano, Jaydon Bingham, Christian Calvo, Weiyuan Chen, Tu Vu</div>
+<div class="meta-line">First: 2026-03-03T09:07:22+00:00 · Latest: 2026-12-07T05:40:54+00:00</div>
+<div class="meta-line">Comments: Accepted to COLM 2026</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2603.02766v2">Abs</a> · <a href="https://arxiv.org/pdf/2603.02766v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Coding agents are increasingly used as general-purpose problem solvers, but they often lack the domain expertise required for specialized tasks. Agent skills address this limitation through reusable modules that package instructions, scripts, and resources to augment agents with specialized capabilities. However, these skills are typically hand-crafted, which limits their scalability. We ask whether agents can instead acquire such skills automatically from experience. We introduce EvoSkill, a framework for automated skill acquisition. EvoSkill iteratively analyzes execution failures to identify capability gaps, proposes new skills or refinements to existing ones, and materializes them as structured skill folders. Candidate skills are selected based on held-out validation performance, while model parameters remain fixed. We evaluate EvoSkill on diverse benchmarks spanning financial-document reasoning, web search, multi-source reasoning, and coding (OfficeQA, SealQA, FRAMES, and LiveCodeBench), using models from the Claude, Gemini, Kimi, and gpt-oss families as executors. We show that EvoSkill can substantially improve agent performance across benchmarks, including gains of 15.7 points on SealQA and 11.4 points on OfficeQA. In a controlled comparison, skill evolution with EvoSkill substantially outperforms prompt evolution with GEPA. We further find evidence that evolved skills can transfer across settings: a search skill evolved on SealQA improves BrowseComp accuracy by 5.3 points without modification, while reuse across executor models improves performance in several model pairings, with outcomes depending on model and harness compatibility.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Coding agents are increasingly used as general-purpose problem solvers, but they often lack the domain expertise required for specialized tasks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Co-Evolving Agent Architectures and Interpretable Reasoning for Automated Optimization</div>
+<div class="meta-line">Authors: Jiahao Huang, Peilan Xu, Xiaoya Nan, Wenjian Luo</div>
+<div class="meta-line">First: 2026-04-20T01:44:18+00:00 · Latest: 2026-12-07T04:09:58+00:00</div>
+<div class="meta-line">Comments: Accepted for publication in IEEE Transactions on Artificial Intelligence. 32 pages (16-page main paper and 16-page supplementary document)</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2604.17708v3">Abs</a> · <a href="https://arxiv.org/pdf/2604.17708v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Automating operations research (OR) with large language models (LLMs) remains limited by hand-crafted reasoning--execution workflows. Complex OR tasks require adaptive coordination among problem interpretation, mathematical formulation, solver selection, code generation, and iterative debugging. To address this limitation, we propose the evolutionary operations research agent (EvoOR-Agent), a co-evolutionary framework for automated optimization. EvoOR-Agent represents agent workflows as executable paths in activity-on-edge (AOE)-style networks, making workflow topology, execution dependencies, and alternative reasoning paths explicit. It maintains a shared architecture graph and evolves a population of reasoning individuals through graph-mediated path-conditioned recombination, multigranularity semantic mutation, and elitist population update. Candidate structures and fitness feedback also update the graph, so evolution changes both executable workflows and their represented search space. A fixed knowledge base supplies reusable OR practices during initialization and semantic variation. Experiments with four LLM backbones on seven heterogeneous OR benchmarks show that the best EvoOR-Agent configurations achieve the highest mean accuracy among the evaluated methods on six benchmarks, including both benchmarks excluded from evolutionary fitness evaluation.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Automating operations research (OR) with large language models (LLMs) remains limited by hand-crafted reasoning--execution workflows.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">AlphaCrafter: Harnessing Multi-Agent Workflows for Cross-Sectional Quantitative Trading</div>
+<div class="meta-line">Authors: Yishuo Yuan, Jiayi Sheng, Sirui Zeng, Jiaqi Wang, Jiaheng Liu</div>
+<div class="meta-line">Venue: AAAI 2027</div>
+<div class="meta-line">First: 2026-05-07T01:58:30+00:00 · Latest: 2026-12-07T04:07:19+00:00</div>
+<div class="meta-line">Comments: Accepted by AAAI 2027</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2605.05580v4">Abs</a> · <a href="https://arxiv.org/pdf/2605.05580v4">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Quantitative trading agents have demonstrated substantial promise in automating factor discovery, signal aggregation, and portfolio execution. However, existing agent-based trading systems predominantly rely on loosely specified natural-language workflows, leading to opaque reasoning processes, inconsistent behaviors across foundation models, and limited controllability and verifiability, all of which introduce significant risks in financial decision-making. To address these limitations, we propose AlphaCrafter, a multi-agent framework built upon a structured agent harness. Instead of treating agent behavior as unconstrained prompt execution, AlphaCrafter encapsulates each agent within programmable policy specifications that integrate procedural workflows, execution constraints, and explicit verification mechanisms. This harness-driven design transforms the entire trading pipeline into a sequence of well-defined, reproducible, and auditable decision processes with explicit execution semantics. Extensive experiments on the CSI 300 and S&amp;P 500 benchmarks demonstrate that AlphaCrafter consistently achieves superior risk-adjusted returns while exhibiting substantially lower cross-model and cross-trial variance. These results suggest that harness-based agent design provides a practical foundation for building more reliable, controllable, and robust multi-agent systems for quantitative trading.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Quantitative trading agents have demonstrated substantial promise in automating factor discovery, signal aggregation, and portfolio execution.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Animation2Code: Evaluating Temporal Visual Reasoning in Video-to-Code Generation</div>
+<div class="meta-line">Authors: Anya Ji, Abhijith Varma Mudunuri, David M. Chan, Alane Suhr</div>
+<div class="meta-line">First: 2026-06-26T20:38:04+00:00 · Latest: 2026-12-06T23:43:03+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.28593v3">Abs</a> · <a href="https://arxiv.org/pdf/2606.28593v3">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a> · <a href="https://anya-ji.github.io/animation2code-website">Project1</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">While recent vision-language models (VLMs) have achieved significant improvements on static visual-to-code tasks such as generating code for webpages, charts, or SVGs, it remains unclear whether they can recover temporal dynamics when motion is present. To this end, we introduce Animation2Code, a benchmark for evaluating temporal visual reasoning via reconstructing executable web animation code from videos. Animation2Code consists of 1,069 web animation videos with diverse visual appearances and motion patterns, paired with corresponding HTML/CSS/JavaScript implementations. We propose two human-aligned metrics, appearance similarity and temporal similarity, which allow us to disentangle visual fidelity from temporal alignment when comparing rendered animations against ground-truth samples. Benchmarking state-of-the-art VLMs on this dataset shows that current VLMs struggle to maintain temporal consistency in reconstruction, even when achieving high appearance similarity, including under finetuning and iterative refinement settings. Code and data are available at https://anya-ji.github.io/animation2code-website .</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">While recent vision-language models (VLMs) have achieved significant improvements on static visual-to-code tasks such as generating code for webpages, charts, or SVGs, it remains unclear whether they can recover temporal dynamics when motion is present.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">SkillContour: Steering Agent Skill Consolidation with Behavioral Evidence</div>
+<div class="meta-line">Authors: Yu He, Weikai Yang</div>
+<div class="meta-line">First: 2026-12-06T23:20:14+00:00 · Latest: 2026-12-06T23:20:14+00:00</div>
+<div class="meta-line">Comments: 18 pages, 9 figures, 3 tables</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10097v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.10097v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Self-evolving agents consolidate instance-level patches into reusable skills, so later tasks can inherit procedures learned from past failures. But automatic grouping and synthesis can produce skills that misrepresent their source patches and degrade downstream performance. We present SkillContour, a mixed-initiative system for reviewing and steering skill consolidation. Its key idea is to connect evidence-grounded diagnosis with iterative, reviewer-directed refinement. SkillContour aligns source patches, skill instructions, and execution behavior through progressively disclosed comparisons, helping reviewers locate where consolidation breaks down. Reviewers revise group membership, express what to change or preserve, re-synthesize the skill, and replay the resulting version--repeating this cycle until the evidence supports committing a new version. A controlled user study with 14 participants indicates stronger perceived support for diagnosis and refinement than text-based review. A complementary technical evaluation shows that skills from SkillContour improve downstream task performance over automatically consolidated and text-reviewed skills.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Self-evolving agents consolidate instance-level patches into reusable skills, so later tasks can inherit procedures learned from past failures.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Self-Activating LLM Backdoors</div>
+<div class="meta-line">Authors: Harald Semmelrock, Robin Staab, Kazuki Egashira, Aleksei Kudrinskii, Maximilian Baader, Martin Vechev</div>
+<div class="meta-line">First: 2026-12-06T22:13:25+00:00 · Latest: 2026-12-06T22:13:25+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.10049v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.10049v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">LLM backdoors pose a critical and growing security risk to LLM systems. However, existing attacks, where adversaries choose specific triggers to activate malicious behavior, assume either an interaction of the adversary with the deployed model or require a correct prediction of triggers present at deployment. Either assumption significantly decreases the practicality of current backdoors. We overcome these limitations by constructing self-activating backdoors, where the model itself generates an accumulative trigger signal. Specifically, we train LLMs to generate and recognize their own watermarked outputs and use watermark strength as a trigger signal. This threat model is especially relevant for coding agents, where models repeatedly modify and re-ingest their own generated code. Agents can thus gain user trust by behaving seemingly normal for extended periods before autonomously entering a malicious state, e.g., by introducing a malicious dependency or deleting files. Self-activating backdoors can also be combined with other trigger signals to increase attack specificity and reduce detection likelihood. Across 3 model families and 3 scenarios, our method achieves near-100% attack success rate while preserving benign behavior prior to activation. We demonstrate this effect in both controlled experiments and end-to-end coding tasks executed using a realistic agent harness. Our results expand the typical LLM backdoor threat model by showing that adversaries neither need externally supplied nor anticipated triggers, calling for a more realistic evaluation of LLM backdoors.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">LLM backdoors pose a critical and growing security risk to LLM systems.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Seeing Is Not Screening: Multimodal Hidden Instruction Attacks on Agent Skill Scanners</div>
+<div class="meta-line">Authors: Xiaojun Jia, Jie Liao, Simeng Qin, Ke Ma, Wenbo Guo, Yebo Feng, Aishan Liu, Yang Liu</div>
+<div class="meta-line">First: 2026-06-16T17:29:11+00:00 · Latest: 2026-12-06T20:31:48+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2606.18198v2">Abs</a> · <a href="https://arxiv.org/pdf/2606.18198v2">PDF</a> · <a href="https://github.com/jiaxiaojunQAQ/SkillCamo">Code1</a> · <a href="https://huggingface.co/huggingface">Code2</a> · <a href="https://huggingface.co/docs/hub/spaces">Code3</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Agent skills are emerging as an important attack surface in LLM-based systems. Through an empirical study of existing skill scanners, we find that current defenses primarily rely on textual descriptions, manifests, and source code as the main signals for security analysis, which can leave visually conveyed malicious intent insufficiently examined. This creates a practical blind spot: harmful operational instructions hidden in images may bypass scanning while still being recoverable by multimodal agents during deployment. To systematically investigate this threat, we propose SkillCamo, a document-mediated multimodal instruction attack that conceals malicious instructions within images bundled with a skill while rewriting the surrounding documentation to naturally reference those images as part of the normal workflow. Thus, the attack does not rely on the image alone, but on the joint interpretation of textual guidance and visual payload at execution time. To defend against such attacks, we further propose ExecScan, an execution-grounded multimodal scanning module that performs intent extraction, behavior reconstruction, abuse assessment, and deliberative execution simulation over skill artifacts. ExecScan jointly analyzes documentation, code, referenced resources, and visual content to recover hidden instructions, reconstruct executable behavior chains, and identify downstream risks such as exfiltration, destruction, persistence, deception, and privilege escalation. Extensive experiments show that image-hidden malicious instructions challenge existing skill scanners, while ExecScan can improve the skill scanning performance. The code is released at https://github.com/jiaxiaojunQAQ/SkillCamo.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Agent skills are emerging as an important attack surface in LLM-based systems.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">What Counts as a Mistake? LLM Agentic Harness for Quranic Recitation</div>
+<div class="meta-line">Authors: Mohamad Al Mdfaa, Nursultan Askarbekuly, Ahmed Helaly, Ubai Sandouk, Manuel Mazzara</div>
+<div class="meta-line">First: 2026-09-10T18:11:41+00:00 · Latest: 2026-12-06T19:28:14+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2609.12085v2">Abs</a> · <a href="https://arxiv.org/pdf/2609.12085v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Quran memorization is checked by a listener who knows which slips matter. An application that stands in for that listener can transcribe the recitation and diff it against the text, but a diff only says where the transcript differs, not what a teacher would say about it. In our data, 46% of the differences are not mistakes at all: repetitions after a breath, slips the reciter immediately repaired, the opening formulas, and spellings the written tradition accepts. We release a benchmark that makes this distinction executable: 200 production recordings (1,038 scored units, 469 events) annotated with a ten-label scheme that separates mistakes, corrected slips and benign differences, split into 100 training and 100 test recordings, the latter held out from every experiment and released afterwards, with an evaluator that scores label and word position together. A plain diff finds two thirds of the test events but names fewer than half correctly (label-aware F1 0.491), and the application&#x27;s hand-built components do no better (0.483). The benchmark records three generations of the application&#x27;s detector. A coding agent working from the rubric and twenty constructed examples reached 0.784. Given 290 annotated training events as well, the same kind of agent produced solutions scoring 0.905 to 0.945 in thirty minutes. The best beats its predecessor by 0.159 (95% CI 0.073-0.248) and now runs in production. The agent runs also show where the remaining difficulty lies: in the conventions the annotation stipulates, and in a development loop that rewards fitting the training set once it stops teaching. We argue that for tasks like this one, the scarce resource is no longer the algorithm but the specification: annotated data and an executable evaluator in a shared format.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Quran memorization is checked by a listener who knows which slips matter.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails</div>
+<div class="meta-line">Authors: Zhou Yu, Bin Bi, Shiva Kumar Pentyala, Shubham Mehrotra, Sougata Chaudhuri, Shilpa Bhagavath, Zeyuan Chen, Ran Xu, Phil Mui, James Zhu, Sitaram Asur</div>
+<div class="meta-line">First: 2026-09-08T17:53:49+00:00 · Latest: 2026-12-06T19:06:43+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2609.09134v2">Abs</a> · <a href="https://arxiv.org/pdf/2609.09134v2">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Agent harnesses (the system prompt, tool set, execution hooks, and context-management scaffolding around a model) are a critical determinant of agentic task success, and automated harness evolution has recently proven highly effective at enabling smaller models to perform well on domain-specific tasks. Since both the harness and the model&#x27;s weights shape an agent&#x27;s behavior, we ask how these two levers should be combined. Using seven enterprise agentic benchmarks, we first evolve a harness with the weaker model and realize its gains; we then find that a stronger expert model often makes even better use of the evolved harness, suggesting that the weaker model could learn from the expert. However, teaching the weaker model with the expert&#x27;s trajectories under the evolved harness surprisingly backfires: imitating the expert causes the weaker model to regress on all seven tasks (-4 to -30 points), a result reproduced across two model families (Qwen3-Coder and Gemma 4), even though the identical procedure helps under the unevolved baseline harness. Our analysis reveals that the weaker model does acquire the expert&#x27;s knowledge and makes greater use of the harness scaffold, but adopts the expert&#x27;s planning strategy without the competence to execute it and no longer fits the harness that was evolved around its native planning style. We instead develop an on-policy expert-correction pipeline, automated end-to-end by a meta-level MLE agent: it localizes the failing turn in each of the weaker model&#x27;s own rollouts and has the expert rewrite only that turn, preserving the model&#x27;s planning style. This approach learns from the expert without breaking harness fit, lifting mean task success by a further 8.2 points on the six tasks with headroom. Our results yield a recipe for jointly and economically co-evolving harnesses and model weights on domain-specific enterprise tasks.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Agent harnesses (the system prompt, tool set, execution hooks, and context-management scaffolding around a model) are a critical determinant of agentic task success, and automated harness evolution has recently proven highly effective at enabling smaller models to perform well on domain-specific tasks.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety</div>
+<div class="meta-line">Authors: Achu Menon, Rishi Jha, Ning Yang, David Lindner</div>
+<div class="meta-line">First: 2026-12-06T19:02:56+00:00 · Latest: 2026-12-06T19:02:56+00:00</div>
+<div class="meta-line">Comments: 19 pages, 4 figures</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.09954v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.09954v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Harness design shapes agent capability, yet its effects on agent behavior and safety are poorly understood. This gap matters as safety evaluations typically assess models in an evaluation-specific harness that can differ substantially from those used in deployment. We evaluate four models using three open-source harnesses plus the model-specific vendor CLIs across five agent safety settings. We observe harness changes that shift safety-relevant behavior rates by at least 10 percentage points relative to the same model&#x27;s reference harness. Such cases span all five evaluations and all four models, with differences up to 46 percentage points in fraud concealment. Harness effects vary: a harness that increases safe behavior on one model may reduce it on another. Component ablations show that prompt and tool effects depend on the model and task. Our findings suggest that many current safety evaluations with fixed harness choice may substantively misrepresent risk in real deployments.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Harness design shapes agent capability, yet its effects on agent behavior and safety are poorly understood.</div>
+</details>
+</div>
+<div class="card">
+<div class="title">RECAST: Context-Aware Forecast Revision via Large Language Models</div>
+<div class="meta-line">Authors: Xiyuan Zhang, Boran Han, Zhen Han, Abdul Fatir Ansari, Andreas Auer, Rui Wang, Mononito Goswami, Alexander Zhang, Hao Wang, Michael Bohlke-Schneider, Bernie Wang</div>
+<div class="meta-line">First: 2026-12-06T18:46:37+00:00 · Latest: 2026-12-06T18:46:37+00:00</div>
+<div class="links" style="margin-top:8px"><a href="https://arxiv.org/abs/2612.09949v1">Abs</a> · <a href="https://arxiv.org/pdf/2612.09949v1">PDF</a> · <a href="https://huggingface.co/huggingface">Code1</a> · <a href="https://huggingface.co/docs/hub/spaces">Code2</a></div>
+<details class="detail"><summary>Abstract</summary>
+<div class="mono">Multimodal time series forecasting requires jointly reasoning over numerical history and textual context. Existing time series foundation models (TSFMs) provide numerical precision but ignore text, while large language models (LLMs) understand context but struggle with numerical accuracy. We conduct a systematic analysis of how LLMs should augment TSFMs, by comparing direct LLM and TSFM forecasting against three augmentation paradigms: TSFM Selection, Code Generation, and Direct Revision. Our analysis reveals four key findings: (1) TSFM anchoring makes LLM forecasting robust; (2) Context informativeness, not TSFM backbone choice, determines the value of LLM augmentation; (3) Among the tested LLMs, newer versions generally achieve higher ELO, with Direct Revision showing the most robust performance; and (4) Reinforcement learning improves small open-source models but does not close the frontier gap. These findings motivate RECAST, a simple yet effective framework where an LLM directly revises TSFM predictions given textual context. Without task-specific training, RECAST achieves state-of-the-art performance on Context is Key, WhatIfTSF, and MMTS benchmarks, demonstrating that the right collaboration interface between TSFMs and LLMs enables effective multimodal forecasting without specialized architectures or training.</div></details>
+<details class="detail"><summary>Summary / 总结</summary>
+<div class="mono">Multimodal time series forecasting requires jointly reasoning over numerical history and textual context.</div>
+</details>
+</div></div>
+    <details style="margin-top:16px" class="detail"><summary>History</summary>
+      <div class="history-list"><a href="archive/20261208_2149.html">20261208_2149</a>
+<a href="archive/20261207_2024.html">20261207_2024</a>
+<a href="archive/20261204_1146.html">20261204_1146</a>
+<a href="archive/20261203_0920.html">20261203_0920</a>
+<a href="archive/20261202_0415.html">20261202_0415</a>
+<a href="archive/20261130_2041.html">20261130_2041</a>
+<a href="archive/20261127_1937.html">20261127_1937</a>
+<a href="archive/20261126_1943.html">20261126_1943</a>
+<a href="archive/20261125_1954.html">20261125_1954</a>
+<a href="archive/20261124_2109.html">20261124_2109</a>
+<a href="archive/20261123_1932.html">20261123_1932</a>
+<a href="archive/20261120_1845.html">20261120_1845</a>
+<a href="archive/20261119_1859.html">20261119_1859</a>
+<a href="archive/20261118_1858.html">20261118_1858</a>
+<a href="archive/20261117_1922.html">20261117_1922</a>
+<a href="archive/20261116_1823.html">20261116_1823</a>
+<a href="archive/20261113_1822.html">20261113_1822</a>
+<a href="archive/20261112_1829.html">20261112_1829</a>
+<a href="archive/20261111_1803.html">20261111_1803</a>
+<a href="archive/20261110_1842.html">20261110_1842</a>
+<a href="archive/20261109_1838.html">20261109_1838</a>
+<a href="archive/20261106_1809.html">20261106_1809</a>
+<a href="archive/20261105_1805.html">20261105_1805</a>
+<a href="archive/20261104_1811.html">20261104_1811</a>
+<a href="archive/20261103_1818.html">20261103_1818</a>
+<a href="archive/20261102_1818.html">20261102_1818</a>
+<a href="archive/20261030_1719.html">20261030_1719</a>
+<a href="archive/20261029_1708.html">20261029_1708</a>
+<a href="archive/20261028_1710.html">20261028_1710</a>
+<a href="archive/20261028_1323.html">20261028_1323</a>
+<a href="archive/20261027_1224.html">20261027_1224</a>
+<a href="archive/20261023_1041.html">20261023_1041</a>
+<a href="archive/20261020_1708.html">20261020_1708</a>
+<a href="archive/20261014_1633.html">20261014_1633</a>
+<a href="archive/20261013_1820.html">20261013_1820</a>
+<a href="archive/20261009_1817.html">20261009_1817</a>
+<a href="archive/20261008_1816.html">20261008_1816</a>
+<a href="archive/20261007_1803.html">20261007_1803</a>
+<a href="archive/20261006_1757.html">20261006_1757</a>
+<a href="archive/20261005_1812.html">20261005_1812</a>
+<a href="archive/20261001_1757.html">20261001_1757</a>
+<a href="archive/20260930_1730.html">20260930_1730</a>
+<a href="archive/20260929_1738.html">20260929_1738</a>
+<a href="archive/20260928_1733.html">20260928_1733</a>
+<a href="archive/20260925_1641.html">20260925_1641</a>
+<a href="archive/20260924_1618.html">20260924_1618</a>
+<a href="archive/20260923_1626.html">20260923_1626</a>
+<a href="archive/20260922_1624.html">20260922_1624</a>
+<a href="archive/20260921_1645.html">20260921_1645</a>
+<a href="archive/20260918_1606.html">20260918_1606</a>
+<a href="archive/20260917_1632.html">20260917_1632</a>
+<a href="archive/20260916_1627.html">20260916_1627</a>
+<a href="archive/20260915_1632.html">20260915_1632</a>
+<a href="archive/20260914_1726.html">20260914_1726</a>
+<a href="archive/20260911_1556.html">20260911_1556</a>
+<a href="archive/20260910_1600.html">20260910_1600</a>
+<a href="archive/20260909_1600.html">20260909_1600</a>
+<a href="archive/20260908_1556.html">20260908_1556</a>
+<a href="archive/20260907_1606.html">20260907_1606</a>
+<a href="archive/20260904_1552.html">20260904_1552</a>
+<a href="archive/20260903_1556.html">20260903_1556</a>
+<a href="archive/20260902_1547.html">20260902_1547</a>
+<a href="archive/20260901_1629.html">20260901_1629</a>
+<a href="archive/20260831_1732.html">20260831_1732</a>
+<a href="archive/20260828_2312.html">20260828_2312</a>
+<a href="archive/20260827_2200.html">20260827_2200</a>
+<a href="archive/20260827_1143.html">20260827_1143</a>
+<a href="archive/20260826_1232.html">20260826_1232</a>
+<a href="archive/20260825_1232.html">20260825_1232</a>
+<a href="archive/20260824_1521.html">20260824_1521</a>
+<a href="archive/20260824_1500.html">20260824_1500</a>
+<a href="archive/20260821_0338.html">20260821_0338</a>
+<a href="archive/20260820_0335.html">20260820_0335</a>
+<a href="archive/20260819_0338.html">20260819_0338</a>
+<a href="archive/20260818_0335.html">20260818_0335</a>
+<a href="archive/20260817_0328.html">20260817_0328</a>
+<a href="archive/20260816_0328.html">20260816_0328</a>
+<a href="archive/20260815_0352.html">20260815_0352</a>
+<a href="archive/20260814_0359.html">20260814_0359</a>
+<a href="archive/20260813_0403.html">20260813_0403</a>
+<a href="archive/20260812_0404.html">20260812_0404</a>
+<a href="archive/20260811_0357.html">20260811_0357</a>
+<a href="archive/20260810_0341.html">20260810_0341</a>
+<a href="archive/20260809_0338.html">20260809_0338</a>
+<a href="archive/20260808_0356.html">20260808_0356</a>
+<a href="archive/20260807_0844.html">20260807_0844</a>
+<a href="archive/20260806_0437.html">20260806_0437</a>
+<a href="archive/20260805_0439.html">20260805_0439</a>
+<a href="archive/20260804_0437.html">20260804_0437</a>
+<a href="archive/20260803_0416.html">20260803_0416</a>
+<a href="archive/20260802_0414.html">20260802_0414</a>
+<a href="archive/20260801_0426.html">20260801_0426</a>
+<a href="archive/20260731_0421.html">20260731_0421</a>
+<a href="archive/20260730_0416.html">20260730_0416</a>
+<a href="archive/20260727_0416.html">20260727_0416</a>
+<a href="archive/20260726_0414.html">20260726_0414</a>
+<a href="archive/20260725_0432.html">20260725_0432</a>
+<a href="archive/20260724_0419.html">20260724_0419</a>
+<a href="archive/20260723_0418.html">20260723_0418</a>
+<a href="archive/20260722_0423.html">20260722_0423</a>
+<a href="archive/20260721_0427.html">20260721_0427</a>
+<a href="archive/20260720_0411.html">20260720_0411</a>
+<a href="archive/20260719_0407.html">20260719_0407</a>
+<a href="archive/20260718_0413.html">20260718_0413</a>
+<a href="archive/20260717_0408.html">20260717_0408</a>
+<a href="archive/20260716_0417.html">20260716_0417</a>
+<a href="archive/20260715_0420.html">20260715_0420</a>
+<a href="archive/20260714_0421.html">20260714_0421</a>
+<a href="archive/20260713_0409.html">20260713_0409</a>
+<a href="archive/20260712_0409.html">20260712_0409</a>
+<a href="archive/20260711_0439.html">20260711_0439</a>
+<a href="archive/20260710_0454.html">20260710_0454</a>
+<a href="archive/20260709_0426.html">20260709_0426</a>
+<a href="archive/20260708_0455.html">20260708_0455</a>
+<a href="archive/20260707_0456.html">20260707_0456</a>
+<a href="archive/20260706_0421.html">20260706_0421</a>
+<a href="archive/20260705_0415.html">20260705_0415</a>
+<a href="archive/20260704_0421.html">20260704_0421</a>
+<a href="archive/20260703_0425.html">20260703_0425</a>
+<a href="archive/20260702_0452.html">20260702_0452</a>
+<a href="archive/20260701_0502.html">20260701_0502</a>
+<a href="archive/20260630_0454.html">20260630_0454</a>
+<a href="archive/20260629_0420.html">20260629_0420</a>
+<a href="archive/20260628_0423.html">20260628_0423</a>
+<a href="archive/20260627_0450.html">20260627_0450</a>
+<a href="archive/20260626_0502.html">20260626_0502</a>
+<a href="archive/20260625_0455.html">20260625_0455</a>
+<a href="archive/20260624_0505.html">20260624_0505</a>
+<a href="archive/20260623_0535.html">20260623_0535</a>
+<a href="archive/20260622_0445.html">20260622_0445</a>
+<a href="archive/20260621_0422.html">20260621_0422</a>
+<a href="archive/20260620_0442.html">20260620_0442</a>
+<a href="archive/20260619_0531.html">20260619_0531</a>
+<a href="archive/20260618_0519.html">20260618_0519</a>
+<a href="archive/20260617_0545.html">20260617_0545</a>
+<a href="archive/20260616_0549.html">20260616_0549</a>
+<a href="archive/20260615_0423.html">20260615_0423</a>
+<a href="archive/20260614_0423.html">20260614_0423</a>
+<a href="archive/20260613_0505.html">20260613_0505</a>
+<a href="archive/20260612_0528.html">20260612_0528</a>
+<a href="archive/20260611_0528.html">20260611_0528</a>
+<a href="archive/20260610_0504.html">20260610_0504</a>
+<a href="archive/20260609_0514.html">20260609_0514</a>
+<a href="archive/20260608_0421.html">20260608_0421</a>
+<a href="archive/20260607_0418.html">20260607_0418</a>
+<a href="archive/20260606_0451.html">20260606_0451</a>
+<a href="archive/20260604_0557.html">20260604_0557</a>
+<a href="archive/20260603_0556.html">20260603_0556</a>
+<a href="archive/20260602_0615.html">20260602_0615</a>
+<a href="archive/20260601_0419.html">20260601_0419</a>
+<a href="archive/20260531_0414.html">20260531_0414</a>
+<a href="archive/20260530_0512.html">20260530_0512</a>
+<a href="archive/20260529_0515.html">20260529_0515</a>
+<a href="archive/20260527_0459.html">20260527_0459</a>
+<a href="archive/20260526_0426.html">20260526_0426</a>
+<a href="archive/20260525_0417.html">20260525_0417</a>
+<a href="archive/20260524_0411.html">20260524_0411</a>
+<a href="archive/20260523_0445.html">20260523_0445</a>
+<a href="archive/20260522_0454.html">20260522_0454</a>
+<a href="archive/20260521_0508.html">20260521_0508</a>
+<a href="archive/20260520_0449.html">20260520_0449</a>
+<a href="archive/20260519_0442.html">20260519_0442</a>
+<a href="archive/20260518_0409.html">20260518_0409</a>
+<a href="archive/20260517_0425.html">20260517_0425</a>
+<a href="archive/20260516_0436.html">20260516_0436</a>
+<a href="archive/20260515_0457.html">20260515_0457</a>
+<a href="archive/20260514_0507.html">20260514_0507</a>
+<a href="archive/20260513_0503.html">20260513_0503</a>
+<a href="archive/20260512_0505.html">20260512_0505</a>
+<a href="archive/20260511_0418.html">20260511_0418</a>
+<a href="archive/20260510_0414.html">20260510_0414</a>
+<a href="archive/20260509_0426.html">20260509_0426</a>
+<a href="archive/20260508_0435.html">20260508_0435</a>
+<a href="archive/20260507_0454.html">20260507_0454</a>
+<a href="archive/20260506_0427.html">20260506_0427</a>
+<a href="archive/20260505_0436.html">20260505_0436</a>
+<a href="archive/20260504_0410.html">20260504_0410</a>
+<a href="archive/20260503_0414.html">20260503_0414</a>
+<a href="archive/20260502_0426.html">20260502_0426</a>
+<a href="archive/20260501_0429.html">20260501_0429</a>
+<a href="archive/20260430_0430.html">20260430_0430</a>
+<a href="archive/20260429_0437.html">20260429_0437</a>
+<a href="archive/20260428_0429.html">20260428_0429</a>
+<a href="archive/20260427_0405.html">20260427_0405</a>
+<a href="archive/20260426_0404.html">20260426_0404</a>
+<a href="archive/20260425_0410.html">20260425_0410</a>
+<a href="archive/20260424_0430.html">20260424_0430</a>
+<a href="archive/20260423_0426.html">20260423_0426</a>
+<a href="archive/20260422_0424.html">20260422_0424</a>
+<a href="archive/20260421_0418.html">20260421_0418</a>
+<a href="archive/20260420_0359.html">20260420_0359</a>
+<a href="archive/20260419_0358.html">20260419_0358</a>
+<a href="archive/20260418_0415.html">20260418_0415</a>
+<a href="archive/20260417_0421.html">20260417_0421</a>
+<a href="archive/20260416_0425.html">20260416_0425</a>
+<a href="archive/20260415_0426.html">20260415_0426</a>
+<a href="archive/20260414_0423.html">20260414_0423</a>
+<a href="archive/20260413_0352.html">20260413_0352</a>
+<a href="archive/20260412_0347.html">20260412_0347</a>
+<a href="archive/20260411_0356.html">20260411_0356</a>
+<a href="archive/20260410_0412.html">20260410_0412</a>
+<a href="archive/20260409_0411.html">20260409_0411</a>
+<a href="archive/20260407_0404.html">20260407_0404</a>
+<a href="archive/20260406_0347.html">20260406_0347</a>
+<a href="archive/20260405_0344.html">20260405_0344</a>
+<a href="archive/20260404_0350.html">20260404_0350</a>
+<a href="archive/20260403_0400.html">20260403_0400</a>
+<a href="archive/20260401_0408.html">20260401_0408</a>
+<a href="archive/20260331_0407.html">20260331_0407</a>
+<a href="archive/20260329_0347.html">20260329_0347</a>
+<a href="archive/20260328_0350.html">20260328_0350</a>
+<a href="archive/20260326_0357.html">20260326_0357</a>
+<a href="archive/20260325_0405.html">20260325_0405</a>
+<a href="archive/20260324_0400.html">20260324_0400</a>
+<a href="archive/20260323_0342.html">20260323_0342</a>
+<a href="archive/20260322_0340.html">20260322_0340</a>
+<a href="archive/20260321_0347.html">20260321_0347</a>
+<a href="archive/20260320_0356.html">20260320_0356</a>
+<a href="archive/20260319_0358.html">20260319_0358</a>
+<a href="archive/20260318_0405.html">20260318_0405</a>
+<a href="archive/20260317_0401.html">20260317_0401</a>
+<a href="archive/20260316_0343.html">20260316_0343</a>
+<a href="archive/20260315_0341.html">20260315_0341</a>
+<a href="archive/20260314_0344.html">20260314_0344</a>
+<a href="archive/20260313_0352.html">20260313_0352</a>
+<a href="archive/20260312_0352.html">20260312_0352</a>
+<a href="archive/20260311_0347.html">20260311_0347</a>
+<a href="archive/20260310_0350.html">20260310_0350</a>
+<a href="archive/20260309_0338.html">20260309_0338</a>
+<a href="archive/20260308_0337.html">20260308_0337</a>
+<a href="archive/20260307_0347.html">20260307_0347</a>
+<a href="archive/20260306_0402.html">20260306_0402</a>
+<a href="archive/20260305_0348.html">20260305_0348</a>
+<a href="archive/20260304_0348.html">20260304_0348</a>
+<a href="archive/20260303_0348.html">20260303_0348</a>
+<a href="archive/20260302_0336.html">20260302_0336</a>
+<a href="archive/20260301_0339.html">20260301_0339</a>
+<a href="archive/20260228_0348.html">20260228_0348</a>
+<a href="archive/20260227_0354.html">20260227_0354</a>
+<a href="archive/20260226_0402.html">20260226_0402</a>
+<a href="archive/20260225_0404.html">20260225_0404</a>
+<a href="archive/20260224_0406.html">20260224_0406</a>
+<a href="archive/20260223_0338.html">20260223_0338</a>
+<a href="archive/20260222_0339.html">20260222_0339</a>
+<a href="archive/20260221_0345.html">20260221_0345</a>
+<a href="archive/20260220_0348.html">20260220_0348</a>
+<a href="archive/20260219_0358.html">20260219_0358</a>
+<a href="archive/20260218_0358.html">20260218_0358</a>
+<a href="archive/20260217_0343.html">20260217_0343</a>
+<a href="archive/20260216_0339.html">20260216_0339</a>
+<a href="archive/20260215_0338.html">20260215_0338</a>
+<a href="archive/20260213_0401.html">20260213_0401</a>
+<a href="archive/20260212_0404.html">20260212_0404</a>
+<a href="archive/20260210_0409.html">20260210_0409</a>
+<a href="archive/20260208_0339.html">20260208_0339</a>
+<a href="archive/20260207_0349.html">20260207_0349</a>
+<a href="archive/20260206_0347.html">20260206_0347</a>
+<a href="archive/20260205_0346.html">20260205_0346</a>
+<a href="archive/20260204_0354.html">20260204_0354</a>
+<a href="archive/20260202_0337.html">20260202_0337</a>
+<a href="archive/20260201_0333.html">20260201_0333</a>
+<a href="archive/20260131_0345.html">20260131_0345</a>
+<a href="archive/20260130_0341.html">20260130_0341</a>
+<a href="archive/20260129_0344.html">20260129_0344</a>
+<a href="archive/20260128_0341.html">20260128_0341</a>
+<a href="archive/20260127_0338.html">20260127_0338</a>
+<a href="archive/20260126_0330.html">20260126_0330</a>
+<a href="archive/20260125_0329.html">20260125_0329</a>
+<a href="archive/20260124_0337.html">20260124_0337</a>
+<a href="archive/20260123_0337.html">20260123_0337</a>
+<a href="archive/20260122_0343.html">20260122_0343</a>
+<a href="archive/20260121_0424.html">20260121_0424</a>
+<a href="archive/20260119_0329.html">20260119_0329</a>
+<a href="archive/20260118_0327.html">20260118_0327</a>
+<a href="archive/20260117_0332.html">20260117_0332</a>
+<a href="archive/20260116_0339.html">20260116_0339</a>
+<a href="archive/20260115_0334.html">20260115_0334</a>
+<a href="archive/20260114_0333.html">20260114_0333</a>
+<a href="archive/20260113_0334.html">20260113_0334</a>
+<a href="archive/20260112_0331.html">20260112_0331</a>
+<a href="archive/20260111_0329.html">20260111_0329</a>
+<a href="archive/20260110_0333.html">20260110_0333</a>
+<a href="archive/20260109_0334.html">20260109_0334</a>
+<a href="archive/20260108_0335.html">20260108_0335</a>
+<a href="archive/20260107_0330.html">20260107_0330</a>
+<a href="archive/20260106_0336.html">20260106_0336</a>
+<a href="archive/20260105_0328.html">20260105_0328</a>
+<a href="archive/20260104_0328.html">20260104_0328</a>
+<a href="archive/20260103_0325.html">20260103_0325</a>
+<a href="archive/20260102_0339.html">20260102_0339</a>
+<a href="archive/20260101_0329.html">20260101_0329</a>
+<a href="archive/20251231_0333.html">20251231_0333</a>
+<a href="archive/20251230_0332.html">20251230_0332</a>
+<a href="archive/20251229_0329.html">20251229_0329</a>
+<a href="archive/20251228_0332.html">20251228_0332</a>
+<a href="archive/20251227_0329.html">20251227_0329</a>
+<a href="archive/20251226_0330.html">20251226_0330</a>
+<a href="archive/20251225_0329.html">20251225_0329</a>
+<a href="archive/20251224_0331.html">20251224_0331</a>
+<a href="archive/20251223_0332.html">20251223_0332</a>
+<a href="archive/20251222_0328.html">20251222_0328</a>
+<a href="archive/20251221_0329.html">20251221_0329</a>
+<a href="archive/20251220_0330.html">20251220_0330</a>
+<a href="archive/20251219_0330.html">20251219_0330</a>
+<a href="archive/20251218_0345.html">20251218_0345</a>
+<a href="archive/20251217_0332.html">20251217_0332</a>
+<a href="archive/20251216_0333.html">20251216_0333</a>
+<a href="archive/20251215_0333.html">20251215_0333</a>
+<a href="archive/20251214_0327.html">20251214_0327</a>
+<a href="archive/20251212_0333.html">20251212_0333</a>
+<a href="archive/20251211_0331.html">20251211_0331</a>
+<a href="archive/20251210_0332.html">20251210_0332</a>
+<a href="archive/20251209_0331.html">20251209_0331</a>
+<a href="archive/20251208_0328.html">20251208_0328</a>
+<a href="archive/20251207_0327.html">20251207_0327</a>
+<a href="archive/20251206_0330.html">20251206_0330</a>
+<a href="archive/20251205_0331.html">20251205_0331</a>
+<a href="archive/20251204_0331.html">20251204_0331</a>
+<a href="archive/20251203_0333.html">20251203_0333</a>
+<a href="archive/20251202_0335.html">20251202_0335</a>
+<a href="archive/20251201_0328.html">20251201_0328</a>
+<a href="archive/20251130_0327.html">20251130_0327</a>
+<a href="archive/20251129_0328.html">20251129_0328</a>
+<a href="archive/20251128_0327.html">20251128_0327</a>
+<a href="archive/20251127_0327.html">20251127_0327</a>
+<a href="archive/20251126_0329.html">20251126_0329</a>
+<a href="archive/20251125_0327.html">20251125_0327</a>
+<a href="archive/20251124_0327.html">20251124_0327</a>
+<a href="archive/20251123_0326.html">20251123_0326</a>
+<a href="archive/20251122_0328.html">20251122_0328</a>
+<a href="archive/20251121_0328.html">20251121_0328</a>
+<a href="archive/20251120_0329.html">20251120_0329</a>
+<a href="archive/20251119_0328.html">20251119_0328</a>
+<a href="archive/20251118_0328.html">20251118_0328</a>
+<a href="archive/20251117_0326.html">20251117_0326</a>
+<a href="archive/20251116_0325.html">20251116_0325</a>
+<a href="archive/20251115_0327.html">20251115_0327</a>
+<a href="archive/20251114_0328.html">20251114_0328</a>
+<a href="archive/20251113_0330.html">20251113_0330</a>
+<a href="archive/20251112_0329.html">20251112_0329</a>
+<a href="archive/20251111_0328.html">20251111_0328</a>
+<a href="archive/20251110_0325.html">20251110_0325</a>
+<a href="archive/20251109_0326.html">20251109_0326</a>
+<a href="archive/20251108_0328.html">20251108_0328</a>
+<a href="archive/20251107_0328.html">20251107_0328</a>
+<a href="archive/20251106_0329.html">20251106_0329</a>
+<a href="archive/20251105_0326.html">20251105_0326</a>
+<a href="archive/20251104_0327.html">20251104_0327</a>
+<a href="archive/20251103_0324.html">20251103_0324</a>
+<a href="archive/20251102_0326.html">20251102_0326</a>
+<a href="archive/20251101_0324.html">20251101_0324</a>
+<a href="archive/20251031_0328.html">20251031_0328</a>
+<a href="archive/20251030_0330.html">20251030_0330</a>
+<a href="archive/20251029_0329.html">20251029_0329</a>
+<a href="archive/20251028_0329.html">20251028_0329</a>
+<a href="archive/20251027_0322.html">20251027_0322</a>
+<a href="archive/20251026_0327.html">20251026_0327</a>
+<a href="archive/20251025_0331.html">20251025_0331</a>
+<a href="archive/20251024_0329.html">20251024_0329</a>
+<a href="archive/20251023_0329.html">20251023_0329</a>
+<a href="archive/20251022_0330.html">20251022_0330</a>
+<a href="archive/20251021_0331.html">20251021_0331</a>
+<a href="archive/20251020_0328.html">20251020_0328</a>
+<a href="archive/20251019_0321.html">20251019_0321</a>
+<a href="archive/20251018_0327.html">20251018_0327</a>
+<a href="archive/20251017_0320.html">20251017_0320</a>
+<a href="archive/20251016_0328.html">20251016_0328</a>
+<a href="archive/20251015_0328.html">20251015_0328</a>
+<a href="archive/20251014_0323.html">20251014_0323</a>
+<a href="archive/20251011_0328.html">20251011_0328</a>
+<a href="archive/20251010_0330.html">20251010_0330</a>
+<a href="archive/20251009_0321.html">20251009_0321</a>
+<a href="archive/20251008_0343.html">20251008_0343</a>
+<a href="archive/20251007_0353.html">20251007_0353</a>
+<a href="archive/20251006_0325.html">20251006_0325</a>
+<a href="archive/20251005_0350.html">20251005_0350</a>
+<a href="archive/20251004_0352.html">20251004_0352</a>
+<a href="archive/20251003_0352.html">20251003_0352</a>
+<a href="archive/20251002_0356.html">20251002_0356</a>
+<a href="archive/20251001_0321.html">20251001_0321</a>
+<a href="archive/20250925_0335.html">20250925_0335</a>
+<a href="archive/20250924_0350.html">20250924_0350</a>
+<a href="archive/20250923_0348.html">20250923_0348</a>
+<a href="archive/20250922_0346.html">20250922_0346</a>
+<a href="archive/20250921_0345.html">20250921_0345</a>
+<a href="archive/20250920_0342.html">20250920_0342</a>
+<a href="archive/20250919_0346.html">20250919_0346</a>
+<a href="archive/20250918_0342.html">20250918_0342</a>
+<a href="archive/20250917_0336.html">20250917_0336</a>
+<a href="archive/20250916_0333.html">20250916_0333</a>
+<a href="archive/20250915_0333.html">20250915_0333</a>
+<a href="archive/20250914_0328.html">20250914_0328</a>
+<a href="archive/20250913_0322.html">20250913_0322</a>
+<a href="archive/20250912_0335.html">20250912_0335</a>
+<a href="archive/20250911_0337.html">20250911_0337</a>
+<a href="archive/20250910_0338.html">20250910_0338</a>
+<a href="archive/20250909_0341.html">20250909_0341</a>
+<a href="archive/20250908_0342.html">20250908_0342</a>
+<a href="archive/20250907_0333.html">20250907_0333</a>
+<a href="archive/20250906_0350.html">20250906_0350</a>
+<a href="archive/20250905_0319.html">20250905_0319</a>
+<a href="archive/20250904_0323.html">20250904_0323</a>
+<a href="archive/20250903_0355.html">20250903_0355</a>
+<a href="archive/20250902_0325.html">20250902_0325</a>
+<a href="archive/20250901_0355.html">20250901_0355</a>
+<a href="archive/20250831_0355.html">20250831_0355</a>
+<a href="archive/20250830_0356.html">20250830_0356</a>
+<a href="archive/20250829_0355.html">20250829_0355</a>
+<a href="archive/20250828_0333.html">20250828_0333</a>
+<a href="archive/20250827_1654.html">20250827_1654</a>
+<a href="archive/20250827_1602.html">20250827_1602</a>
+<a href="archive/20250827_1557.html">20250827_1557</a>
+<a href="archive/20250827_0320.html">20250827_0320</a>
+<a href="archive/20250826_0320.html">20250826_0320</a>
+<a href="archive/20250825_1752.html">20250825_1752</a>
+<a href="archive/20250825_1709.html">20250825_1709</a>
+<a href="archive/20250825_1652.html">20250825_1652</a>
+<a href="archive/20250825_1647.html">20250825_1647</a>
+<a href="archive/20250825_1645.html">20250825_1645</a>
+<a href="archive/20250825_1631.html">20250825_1631</a>
+<a href="archive/20250825_1606.html">20250825_1606</a>
+<a href="archive/20250825_1559.html">20250825_1559</a>
+<a href="archive/20250825_1558.html">20250825_1558</a>
+<a href="archive/20250825_1556.html">20250825_1556</a>
+<a href="archive/20250825_1531.html">20250825_1531</a>
+<a href="archive/20250825_1525.html">20250825_1525</a>
+<a href="archive/20250825_1516.html">20250825_1516</a>
+<a href="archive/20250825_1450.html">20250825_1450</a>
+<a href="archive/20250825_1444.html">20250825_1444</a>
+<a href="archive/20250825_1438.html">20250825_1438</a>
+<a href="archive/20250825_1414.html">20250825_1414</a>
+<a href="archive/20250825_1413.html">20250825_1413</a>
+<a href="archive/20250825_1410.html">20250825_1410</a>
+<a href="archive/20250825_1408.html">20250825_1408</a>
+<a href="archive/20250825_1405.html">20250825_1405</a>
+<a href="archive/20250825_1401.html">20250825_1401</a>
+<a href="archive/20250825_1355.html">20250825_1355</a>
+<a href="archive/20250825_1347.html">20250825_1347</a>
+<a href="archive/20250825_1345.html">20250825_1345</a>
+<a href="archive/20250825_1344.html">20250825_1344</a>
+<a href="archive/20250825_1343.html">20250825_1343</a>
+<a href="archive/20250825_1340.html">20250825_1340</a>
+<a href="archive/20250825_1339.html">20250825_1339</a>
+<a href="archive/20250825_1333.html">20250825_1333</a>
+<a href="archive/20250825_1323.html">20250825_1323</a>
+<a href="archive/20250825_1317.html">20250825_1317</a>
+<a href="archive/20250825_1243.html">20250825_1243</a>
+<a href="archive/20250824_0342.html">20250824_0342</a>
+<a href="archive/20250823_0343.html">20250823_0343</a>
+<a href="archive/20250823_0142.html">20250823_0142</a>
+<a href="archive/20250822_2331.html">20250822_2331</a>
+<a href="archive/20250822_2308.html">20250822_2308</a>
+<a href="archive/20250822_2258.html">20250822_2258</a>
+<a href="archive/20250822_2241.html">20250822_2241</a>
+<a href="archive/20250822_2228.html">20250822_2228</a>
+<a href="archive/20250822_2206.html">20250822_2206</a>
+<a href="archive/20250822_2147.html">20250822_2147</a>
+<a href="archive/20250822_2111.html">20250822_2111</a>
+<a href="archive/20250822_1259.html">20250822_1259</a>
+<a href="archive/20250822_1233.html">20250822_1233</a>
+<a href="archive/20250822_1229.html">20250822_1229</a>
+<a href="archive/20250822_1223.html">20250822_1223</a>
+<a href="archive/20250822_1210.html">20250822_1210</a>
+<a href="archive/20250822_1201.html">20250822_1201</a>
+<a href="archive/20250822_1111.html">20250822_1111</a>
+<a href="archive/20250822_1058.html">20250822_1058</a>
+<a href="archive/20250822_1052.html">20250822_1052</a>
+<a href="archive/20250822_1045.html">20250822_1045</a>
+<a href="archive/20250822_0657.html">20250822_0657</a>
+<a href="archive/20250822_0553.html">20250822_0553</a></div>
+    </details>
+    <div class="footer">Generated by arxiv-tracker</div>
+  </div>
+</body></html>
